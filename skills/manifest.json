@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generated": "2026-10-04T06:24:55.955513",
+  "generated": "2026-12-09T15:13:53.865114",
   "skills": [
     {
       "name": "ask-add-agent",
@@ -58,7 +58,7 @@
     },
     {
       "name": "ask-brainstorm",
-      "description": "Explores user intent, requirements, and design before implementation. Required before any creative work.",
+      "description": "Explores user intent, requirements, and design before implementation, when the user asks to brainstorm or the requirements are unclear.",
       "category": "planning",
       "agents": [
         "gemini",
@@ -117,7 +117,7 @@
     },
     {
       "name": "ask-code-reviewer",
-      "description": "An AI code reviewer that provides constructive feedback on code changes.",
+      "description": "Reviews code changes, PRs or suspected bugs for correctness, security, performance and style, with fixes ranked by severity. Use for: review my code, check this PR, analyze for bugs, code review. Not for applying fixes or building features.",
       "category": "coding",
       "agents": [
         "codex",
@@ -132,7 +132,7 @@
     },
     {
       "name": "ask-commit-assistance",
-      "description": "Assist with code review and staging. NEVER automatically commits.",
+      "description": "Assist with code review and staging. Commits only when the user asks.",
       "category": "coding",
       "agents": [
         "antigravity",
@@ -172,7 +172,7 @@
     },
     {
       "name": "ask-conceptual-integrity-sentinel",
-      "description": "Principal-level engineering agent that audits repositories for architectural drift, bloated abstractions, and \"dead code.\"",
+      "description": "Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For a general repo audit, use improve.",
       "category": "coding",
       "agents": [
         "antigravity",
@@ -182,10 +182,10 @@
       ],
       "version": "1.0.0",
       "triggers": [
-        "study this repo",
+        "find dead code",
+        "abstraction bloat",
         "audit for complexity",
-        "why is codebase fragile",
-        "find dead code"
+        "why is codebase fragile"
       ],
       "path": "coding/ask-conceptual-integrity-sentinel"
     },
@@ -388,7 +388,7 @@
     },
     {
       "name": "ask-laravel-architect",
-      "description": "Senior scaffolding skill. Handles SQL vs Mongo (Jenssegers/Official), SoftDeletes, and strict API standards.",
+      "description": "Laravel scaffolding for SQL or MongoDB (official or Jenssegers driver), SoftDeletes, and API standards. Use when scaffolding Laravel controllers, models or migrations, or asking about Eloquent practices.",
       "category": "coding",
       "agents": [
         "codex",
@@ -463,7 +463,7 @@
     },
     {
       "name": "ask-parallel-auditor",
-      "description": "Orchestrator skill that splits a target repository into chunks and runs multiple audit subagents in parallel.",
+      "description": "Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a general repo audit, use improve.",
       "category": "tooling",
       "agents": [
         "codex",
@@ -617,7 +617,7 @@
     },
     {
       "name": "ask-shadcn-mechanic",
-      "description": "Expert maintenance skill for shadcn/ui. Handles component customization, responsive layout debugging, and Form/Zod wiring while strictly enforcing UI/UX design integrity.",
+      "description": "Maintenance for shadcn/ui components: customization, responsive layout debugging and Form/Zod wiring, keeping the design system intact.",
       "category": "coding",
       "agents": [
         "gemini",
@@ -627,7 +627,15 @@
         "codex"
       ],
       "version": "1.0.0",
-      "triggers": [],
+      "triggers": [
+        "fix layout",
+        "add variant",
+        "debug tailwind",
+        "update shadcn",
+        "dark mode bug",
+        "fix form validation",
+        "responsive shadcn issue"
+      ],
       "path": "coding/ask-shadcn-mechanic"
     },
     {
@@ -682,7 +690,7 @@
     },
     {
       "name": "ask-solution-architect",
-      "description": "Master Ideation and Strategic Architecture skill. Executes professional, multi-perspective ideation sessions utilizing SCAMPER, Six Hats, and Design Thinking.\n",
+      "description": "Runs structured ideation and architecture sessions (SCAMPER, Six Thinking Hats, Design Thinking) and compares options in tables. Not for code generation.",
       "category": "planning",
       "agents": [
         "antigravity",
@@ -716,7 +724,7 @@
     },
     {
       "name": "ask-system-architect-prime",
-      "description": "Principal Software Architect for repository audits, complexity analysis, and actionable refactoring recommendations",
+      "description": "Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. For a general repo audit or improvement plans, use improve",
       "category": "tooling",
       "agents": [
         "codex",
@@ -727,10 +735,10 @@
       ],
       "version": "1.0.0",
       "triggers": [
-        "audit this repo",
-        "analyze code quality",
-        "architectural review",
-        "what should we refactor"
+        "architecture health score",
+        "architectural audit report",
+        "complexity score",
+        "burn list"
       ],
       "path": "tooling/ask-system-architect-prime"
     },
