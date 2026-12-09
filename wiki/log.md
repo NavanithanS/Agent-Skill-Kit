@@ -274,3 +274,7 @@ Open: `PUBLISHING.md` says to tag `vX.Y.Z`, but existing tags have no `v` (`0.10
 - commit-assistance: each rule stated once. The constraints hold the rules, the workflow holds only the order of steps, and the `<commands>` and `<safety_scan>` blocks were folded into the workflow. Still commits only when the user asks.
 - shadcn-mechanic: wording tightened ("flawless", "perfectly", "carefully" dropped); no behaviour rule removed.
 - Tests 64 passed. `ask validate` 43/43. `ask skill lint` 43/43 (warnings only).
+
+## [2026-12-09] fix | Skill Lint CI: manifest check could never pass
+- `ask skill compile` wrote the current time into `generated`, and CI fails on any `skills/manifest.json` diff after compiling, so the "Check skill token limits" job failed on every run (master too). Compile now keeps the old `generated` value when nothing else in the manifest changed. Test: `tests/test_cli.py::test_skill_compile_keeps_timestamp_when_unchanged`.
+- Also recompiled the manifest for this PR's description and trigger changes.

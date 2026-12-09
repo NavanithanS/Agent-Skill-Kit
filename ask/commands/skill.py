@@ -190,7 +190,21 @@ def compile(output: str):
     
     output_path = Path(output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    
+
+    # Keep the old timestamp when nothing else changed, so CI's
+    # "manifest is up to date" diff only fails on real changes.
+    if output_path.exists():
+        try:
+            previous = json.loads(output_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            previous = None
+        if isinstance(previous, dict) and "generated" in previous:
+            unchanged = {k: v for k, v in previous.items() if k != "generated"} == {
+                k: v for k, v in manifest.items() if k != "generated"
+            }
+            if unchanged:
+                manifest["generated"] = previous["generated"]
+
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
     
