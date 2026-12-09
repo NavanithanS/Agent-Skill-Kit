@@ -12,7 +12,7 @@ inputs:
 
 ## <critical_constraints>
 1. ❌ **NO** execution/dynamic analysis.
-2. ❌ **NO** false positives. Evidence required.
+2. Back each finding with evidence (file and line) and a confidence; list unconfirmed findings separately rather than dropping them.
 3. ✅ **MUST** map to [OWASP Top 10](https://owasp.org/Top10/).
 4. ✅ **MUST** provide `Severity`, `Location`, `Remediation`.
 </critical_constraints>

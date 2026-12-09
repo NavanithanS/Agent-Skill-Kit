@@ -5,6 +5,7 @@ triggers: ["scaffold laravel controller", "create model migration", "structure l
 ---
 
 <critical_constraints>
+- If the project's own instructions (AGENTS.md, CLAUDE.md, docs) set response, model or controller conventions, follow them over the defaults below.
 ❌ NO `request()->all()` → use FormRequest validation
 ❌ NO fat controllers (>10 lines) → extract to Service/Action
 ❌ NO `-m` flag for Mongo → schema-less, migrations only for indexes
@@ -29,7 +30,7 @@ use MongoDB\Laravel\Eloquent\SoftDeletes;  // driver-specific
 class Example extends Model {
     use SoftDeletes;
     protected $connection = 'mongodb';  // for Mongo only
-    protected $dates = ['deleted_at'];  // for legacy Mongo
+    protected $dates = ['deleted_at'];  // legacy jenssegers driver only; Laravel 10+ removed $dates (use $casts)
 }
 ```
 </model_blueprint>

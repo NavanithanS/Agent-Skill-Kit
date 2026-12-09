@@ -232,3 +232,49 @@ Open: `PUBLISHING.md` says to tag `vX.Y.Z`, but existing tags have no `v` (`0.10
 - Tap updated by hand with `update_homebrew.py --tap ~/development/homebrew-Agent-Skill-Kit --push`. Before the push, the sha256 `794de51f…` was checked against the sdist downloaded from PyPI.
 - Repo copies `agent-skill-kit.rb` and `Formula/agent-skill-kit.rb` bumped to 0.10.1 with the same sha256.
 - The PR's "Skill Lint" check failed on 4 skills that were already over the limit (commit-assistance, impact-sentinel, shadcn-mechanic, wiki-init). It has failed on master since 2026-09-05.
+
+## [2026-12-09] update | Claude install: one frontmatter block, triggers in description
+- `agents/base.py`: new `render_frontmatter()` / `strip_frontmatter()`. The Claude and universal adapters use them, so an installed SKILL.md has one frontmatter block (`name`, `description`, `version`). Before this, the universal adapter added its block above the source block, and Claude Code read only the first one.
+- Claude Code routes a skill by `description` and ignores `triggers:`. The phrases are now added to the description as "Use for: …". Whitespace is collapsed, so a `>` folded description stays on one line. Quotes are escaped.
+- Skill text cleanups ported from a prompt audit:
+  - code-reviewer: no `<thinking>` tags.
+  - impact-sentinel: 8 rules cut to 3.
+  - skill-creator: no MUST style.
+  - wiki-init: plain step 5 wording.
+  - commit-assistance: commits only when the user asks.
+  - component-scaffolder and adr-logger: script paths relative to the skill.
+  - New descriptions for code-reviewer, laravel-architect, shadcn-mechanic, conceptual-integrity-sentinel and solution-architect.
+  - shadcn-mechanic: duplicate frontmatter block in the source removed.
+- Tests: 3 new adapter tests (50 passed). `ask validate` 43/43. `ask skill lint`: the same 4 skills over the token limit as before.
+
+## [2026-12-09] update | Second prompt audit (target Claude Opus 5.5)
+- solution-architect: no `<process>` reasoning tags in output and no "restart generation" rule. Instructions to write out reasoning can be refused on current models.
+- parallel-auditor: no standing "must delegate" rule and no "your context window will fail" claim. It delegates only when the target splits into large independent chunks, with low spawn counts.
+- effective-llm-coder: plan, "tenacity" and "verify until complete" lines removed; kept "read the error before trying an alternative".
+- docker-expert: pinning rule and template now agree (`node:24-alpine3.22`); obsolete Compose `version` line removed.
+- impact-sentinel: indexing review runs when a change adds or changes a query, not for every module.
+- wiki-init, context-janitor, project-memory, code-reviewer, shadcn-architect: plain wording; janitor drops its 10-line summary cap; code-reviewer asks for every issue with severity and confidence.
+- skill-creator and skill-capture: templates give each rule its reason instead of `NEVER` / `❌ NO / ✅ MUST`.
+- python-refactor: commits only when the user asks (matches commit-assistance).
+- component-scaffolder: scoped to projects without Tailwind; shadcn projects use ask-shadcn-architect.
+- Tests 64 passed. `ask validate` 43/43. `ask skill lint` 39/43: wiki-init still over its limit (it was before), and skill-creator is 1032 tokens against a 1000 recommendation (warning only).
+
+## [2026-12-09] update | Prompt audit follow-up: routing, decision logs, plain constraints
+- Repo-audit routing: system-architect-prime (architecture score and Burn List), conceptual-integrity-sentinel (dead code and abstraction bloat) and parallel-auditor (explicit parallel or chunked audits only) now have narrow descriptions and triggers and point general repo audits to `improve`. Their descriptions changed in both `skill.yaml` and SKILL.md.
+- brainstorm: no longer "required before any creative work"; used when the user asks to brainstorm or the requirements are unclear.
+- Decision logs: project-memory, adr-logger and buildmaster use the project's existing decision log, ADR folder or wiki when it has one, and fall back to their own files otherwise.
+- Project conventions first: laravel-architect, shadcn-architect and shadcn-mechanic follow the project's own instructions or design-system doc over their defaults. shadcn-architect reads theme colors from the project theme (Tailwind v4 `@theme` or tailwind.config.js).
+- `❌ NO / ✅ MUST` constraint markers rewritten as plain statements in adr-logger, readme-gardener, component-scaffolder, buildmaster, system-architect-prime, unit-test-generation, bug-finder, explaining-code, conceptual-integrity-sentinel, shadcn-mechanic, shadcn-architect and smart-booking-test. Bad/Good example markers kept.
+- owasp-security-review: "no false positives" becomes evidence plus confidence, with unconfirmed findings listed separately. smart-booking-test: persona line removed. laravel-architect: `$dates` marked legacy-driver only. unit-test-generation: mocks unless the project says a suite runs against a real service.
+- wiki-init: Deep Auto-Ingestion moved to `resources/auto-ingestion.md` (already excluded from the site); SKILL.md is 683 tokens, under its 700 limit.
+- Tests 64 passed. `ask validate` 43/43. `ask skill lint` 40/43: commit-assistance, impact-sentinel and shadcn-mechanic over the limit (all three were before). `ask test`: no miss or collision involves a changed description.
+
+## [2026-12-09] update | Token limits: commit-assistance, impact-sentinel, shadcn-mechanic
+- impact-sentinel: the indexing review procedure, output table and migration example moved to `references/indexing-review.md`. SKILL.md keeps the 3 rules, the heuristics and a short core protocol, and says to read the reference when a change touches a query. The before/after code example is gone; its lesson (prefer additive changes to a shared function) is one line in the core protocol.
+- commit-assistance: each rule stated once. The constraints hold the rules, the workflow holds only the order of steps, and the `<commands>` and `<safety_scan>` blocks were folded into the workflow. Still commits only when the user asks.
+- shadcn-mechanic: wording tightened ("flawless", "perfectly", "carefully" dropped); no behaviour rule removed.
+- Tests 64 passed. `ask validate` 43/43. `ask skill lint` 43/43 (warnings only).
+
+## [2026-12-09] fix | Skill Lint CI: manifest check could never pass
+- `ask skill compile` wrote the current time into `generated`, and CI fails on any `skills/manifest.json` diff after compiling, so the "Check skill token limits" job failed on every run (master too). Compile now keeps the old `generated` value when nothing else in the manifest changed. Test: `tests/test_cli.py::test_skill_compile_keeps_timestamp_when_unchanged`.
+- Also recompiled the manifest for this PR's description and trigger changes.

@@ -6,7 +6,7 @@ triggers: ["optimize dockerfile", "debug container", "multi-stage build", "secur
 
 <critical_constraints>
 ❌ NO running as root → use `USER node` or create user
-❌ NO unpinned base images → `node:18-alpine3.18`
+❌ NO unpinned base images → pin an exact tag of a supported release, e.g. `node:24-alpine3.22`, so builds are reproducible
 ❌ NO hardcoded secrets → use .env files
 ✅ MUST use multi-stage builds for compiled/Node.js apps
 ✅ MUST use .dockerignore (exclude node_modules, .git)
@@ -15,7 +15,7 @@ triggers: ["optimize dockerfile", "debug container", "multi-stage build", "secur
 <multi_stage_template>
 ```dockerfile
 # Build Stage
-FROM node:18-alpine AS builder
+FROM node:24-alpine3.22 AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -23,7 +23,7 @@ COPY . .
 RUN npm run build
 
 # Production Stage
-FROM node:18-alpine
+FROM node:24-alpine3.22
 WORKDIR /app
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/package.json ./
@@ -42,7 +42,6 @@ Order: least → most frequently changed
 <compose>
 - Use healthcheck for dependencies
 - Use .env for secrets
-- Version 3.8 if required
 </compose>
 
 <debugging>

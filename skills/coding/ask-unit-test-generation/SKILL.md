@@ -5,12 +5,12 @@ triggers: ["generate unit tests", "write tests for", "create test suite", "impro
 ---
 
 <critical_constraints>
-❌ NO tests without edge cases
-❌ NO generic assertions (assertTrue) → use specific (assertEqual, toEqual)
-❌ NO test dependencies → each test must be independent
-✅ MUST follow Arrange-Act-Assert (AAA) pattern
-✅ MUST mock external dependencies (APIs, DB, filesystem)
-✅ MUST use descriptive test names (what + expected outcome)
+- Cover edge cases, not only the normal path.
+- Use specific assertions (assertEqual, toEqual), not assertTrue, so a failure says what went wrong.
+- Keep each test independent of the others.
+- Follow Arrange-Act-Assert.
+- Mock external dependencies (APIs, DB, filesystem), unless the project's own rules say a suite runs against a real service.
+- Name tests by behavior and expected outcome.
 </critical_constraints>
 
 <detection>

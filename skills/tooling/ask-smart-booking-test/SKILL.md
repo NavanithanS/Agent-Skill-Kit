@@ -22,11 +22,11 @@ inputs:
 # Context-Aware SmartBooking Protocol
 
 ## <critical_constraints>
-1. **Recon First**: ALWAYS scan `routes/` and `tests/` BEFORE opening the browser. Codebase truth TRUMPS assumptions.
-2. **Persona Integrity**: ALWAYS act as "Lex Luthor" (`config/identity.json`).
-3. **Temporal Safety**: ALWAYS calculate T+30 using `scripts/date_calculator.js`.
-4. **Fiscal Safety**: NEVER use real cards. DETECT gateway in code or UI; inject Sandbox creds (`config/payment_cards.json`).
-5. **Resilience**: NO `sleep()`. Use Semantic Polling.
+1. **Recon first**: Scan `routes/` and `tests/` before opening the browser; what the code says wins over assumptions.
+2. **Test identity**: Use the test user data in `config/identity.json`.
+3. **Dates**: Calculate T+30 with `scripts/date_calculator.js`.
+4. **Payments**: Never use real cards. Detect the gateway in code or UI and use the sandbox credentials in `config/payment_cards.json`.
+5. **Waiting**: Poll for the element or state, not `sleep()`, because fixed sleeps flake.
 </critical_constraints>
 
 ## <process>

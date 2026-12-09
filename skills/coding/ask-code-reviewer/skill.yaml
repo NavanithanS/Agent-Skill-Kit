@@ -1,7 +1,7 @@
 name: ask-code-reviewer
 version: 1.0.0
 category: coding
-description: An AI code reviewer that provides constructive feedback on code changes.
+description: 'Reviews code changes, PRs or suspected bugs for correctness, security, performance and style, with fixes ranked by severity. Use for: review my code, check this PR, analyze for bugs, code review. Not for applying fixes or building features.'
 tags:
   - code-review
   - quality

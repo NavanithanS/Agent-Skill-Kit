@@ -34,12 +34,13 @@ class UniversalAdapter(BaseAdapter):
         content = skill.get("content", "")
         if not content:
             # Fallback to reconstructing if content is missing
-            name = skill.get("name", "Unknown")
-            description = skill.get("description", "")
+            from agents.base import render_frontmatter, strip_frontmatter
             from ask.utils.skill_registry import get_skill_readme
-            readme = get_skill_readme(skill) or ""
-            
-            content = f"---\nname: {name}\ndescription: {description}\n---\n\n{readme}"
+            # SKILL.md carries its own frontmatter; drop it so the installed
+            # file has exactly one block.
+            readme = strip_frontmatter(get_skill_readme(skill) or "")
+
+            content = f"{render_frontmatter(skill)}\n{readme}"
             
         return content
 

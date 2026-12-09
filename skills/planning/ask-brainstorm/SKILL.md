@@ -1,6 +1,6 @@
 ---
 name: ask-brainstorm
-description: Required before creative work. Explores intent, requirements, design before implementation.
+description: Explores intent, requirements and design before implementation, when the user asks to brainstorm or the requirements are unclear.
 triggers: ["brainstorm this", "have an idea", "figure out requirements", "explore options"]
 ---
 

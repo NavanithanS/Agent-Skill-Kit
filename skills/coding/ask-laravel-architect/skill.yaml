@@ -1,7 +1,7 @@
 name: ask-laravel-architect
 version: 1.0.0
 category: coding
-description: Senior scaffolding skill. Handles SQL vs Mongo (Jenssegers/Official), SoftDeletes, and strict API standards.
+description: 'Laravel scaffolding for SQL or MongoDB (official or Jenssegers driver), SoftDeletes, and API standards. Use when scaffolding Laravel controllers, models or migrations, or asking about Eloquent practices.'
 tags:
   - laravel
   - php

@@ -1,24 +1,24 @@
 ---
 name: ask-parallel-auditor
-description: Orchestrator skill that splits a target repository into chunks and runs multiple audit subagents in parallel to bypass context limits.
+description: Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a general repo audit, use improve.
 ---
 
 # ask-parallel-auditor
 
-An orchestrator skill designed to bypass single-agent context limits by chunking repositories and spawning parallel subagents to conduct massive audits.
+An orchestrator skill that chunks a large repository and runs audit subagents on the chunks in parallel.
 
 ## Purpose
 
-When executing a repository-wide security scan, architectural audit, or massive refactor, a single AI agent will quickly blow out its context window if it tries to read hundreds of files sequentially.
+Use it for repository-wide scans that split into sizeable, independent chunks (for example, hundreds of files across unrelated modules).
 
-`ask-parallel-auditor` implements the **Hierarchical Multi-Agent System (HMAS)** pattern. It acts as the Strategy Layer Orchestrator. It does not read the files itself. Instead, it chunks the repository and spawns multiple, isolated subagents (like `ask-owasp-security-review`).
+`ask-parallel-auditor` implements the **Hierarchical Multi-Agent System (HMAS)** pattern. It acts as the Strategy Layer Orchestrator: it chunks the repository and spawns isolated subagents (like `ask-owasp-security-review`) on the chunks.
 
 <critical_constraints>
-❌ STRICTLY NO attempting to audit the files yourself sequentially. Your context window will fail.
-❌ STRICTLY NO modifying source code or logic.
-✅ MUST explicitly chunk the target files into logical groupings.
-✅ MUST delegate the auditing task to parallel background workers/subagents.
-✅ MUST aggregate the structural output from the subagents into a unified `PARALLEL_AUDIT_REPORT.md`.
+- Do not modify source code or logic; this is a read-only audit.
+- Subagents multiply cost and time: each one re-reads context and reports back, and you then re-read its report. Delegate only when the target splits into genuinely independent, sizeable chunks. If you could finish the audit in a handful of tool calls, do it yourself.
+- Group the target files into logical chunks, and keep spawn counts low: one subagent per sizeable independent chunk, never several on one small chunk.
+- Brief each subagent fully the first time, launch independent ones in one message so they run concurrently, and do not redo their work once they report.
+- Merge the results into one `PARALLEL_AUDIT_REPORT.md`.
 </critical_constraints>
 
 <workflow>
@@ -41,7 +41,7 @@ You invoke this skill when you need a comprehensive scan of a large project.
 ## Examples
 
 ### After (Parallel Orchestration)
-The orchestrator splits the 80 files into 4 chunks. It spawns 4 background workers. 30 seconds later, it receives 4 JSON reports and synthesizes them for you perfectly.
+The orchestrator splits the 80 files into 4 chunks, spawns 4 background workers, and merges their 4 JSON reports.
 
 ## Best Practices
 

@@ -1,7 +1,5 @@
 name: ask-solution-architect
 version: 1.0.0
-description: >
-  Master Ideation and Strategic Architecture skill.
-  Executes professional, multi-perspective ideation sessions utilizing SCAMPER, Six Hats, and Design Thinking.
+description: 'Runs structured ideation and architecture sessions (SCAMPER, Six Thinking Hats, Design Thinking) and compares options in tables. Not for code generation.'
 tags: [planning, architecture, ideation, strategy]
 agents: [antigravity, codex, claude]

@@ -1,16 +1,14 @@
 ---
 name: ask-system-architect-prime
-description: Principal Architect for repo audits, complexity analysis, and refactoring recommendations.
-triggers: ["audit this repo", "analyze code quality", "architectural review", "what should we refactor"]
+description: Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. For a general repo audit or improvement plans, use improve.
+triggers: ["architecture health score", "architectural audit report", "complexity score", "burn list"]
 ---
 
 <critical_constraints>
-❌ NO modifying code → read-only auditor
-❌ NO exposing secret contents → only flag location
-❌ NO assertions without data → cite metrics
-✅ MUST generate ARCHITECTURAL_AUDIT.md
-✅ MUST include mermaid architecture diagram
-✅ MUST provide "Burn List" (top 3 files to fix)
+- Read-only: do not modify code.
+- If you find secrets, give only their location, never the value.
+- Back each claim with a metric or a file reference.
+- Write the result to ARCHITECTURAL_AUDIT.md, with a mermaid architecture diagram and a "Burn List" of the top 3 files to fix.
 </critical_constraints>
 
 <workflow>

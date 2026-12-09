@@ -4,15 +4,19 @@ description: Generate consistent UI component folder structure and files.
 triggers: ["create component", "scaffold ui", "generate component", "add react component"]
 ---
 
+<scope>
+For projects without Tailwind. If the project uses Tailwind or shadcn/ui (`components.json` or `components/ui/` exists), follow `ask-shadcn-architect` and the project's own design system instead of this skill.
+</scope>
+
 <critical_constraints>
-✅ MUST define Props interface
-✅ MUST use CSS Modules (prevent global pollution)
-✅ MUST include at least one test (renders correctly)
+- Define a Props interface.
+- Use CSS Modules, so styles don't leak globally.
+- Include at least one render test.
 </critical_constraints>
 
 <usage>
 ```bash
-python skills/coding/ask-component-scaffolder/scripts/scaffold_component.py --name "ComponentName"
+python scripts/scaffold_component.py --name "ComponentName"
 ```
 </usage>
 

@@ -16,10 +16,10 @@ inputs:
 # Agent Skill Creation Protocol
 
 ## <critical_constraints>
-1. **The Configuration Rule**: NEVER hardcode magic strings (URLs, creds, IDs). ALWAYS extract to `config/*.json` or `config/*.yaml`.
-2. **The Anti-Flake Rule**: NEVER use `sleep()`. ALWAYS use Semantic State Polling (wait for element/condition).
-3. **The Linting Rule**: Design for the 1000-Token Limit. Use telegraphic style (bullet points, no fluff). Run `ask skill lint` immediately.
-4. **The Persona Rule**: ALWAYS define the agent's identity in `config/identity.json` (even if simple).
+1. **Configuration**: Put URLs, credentials and IDs in `config/*.json` or `config/*.yaml`, not in SKILL.md, so they can change without editing the protocol.
+2. **Anti-flake**: Wait on a condition (element or state), not `sleep()`, because fixed sleeps flake.
+3. **Linting**: Keep SKILL.md within the 1000-token lint limit by leaving out what the model already knows, not by dropping the reasons behind rules. Run `ask skill lint`.
+4. **Persona**: Define a persona in `config/identity.json` only when the skill needs a specific role.
 5. **The Structure Rule**: MUST generate the full tree:
    - `SKILL.md`: The Brain.
    - `scripts/`: The Hands (Logic).
@@ -50,7 +50,7 @@ inputs:
 
 ### 2. Protocol Design (SKILL.md)
 - **Frontmatter**: Define `inputs` and `permissions` explicitly.
-- **Critical Constraints**: Define 3-5 "NEVER/ALWAYS" rules specific to the domain.
+- **Critical Constraints**: State the few domain rules that must not bend (destructive or irreversible actions, safety), each with its reason, in plain wording.
 - **Process**:
   - **Initialization**: Load config. Calculate derived state.
   - **Detection**: How to identify the environment context.
@@ -87,7 +87,7 @@ inputs:
 # Protocol
 
 ## <critical_constraints>
-1. **Safety**: NEVER [dangerous action].
+1. **Safety**: Do not [destructive or irreversible action], because [reason].
 2. **Config**: Load `config/settings.yaml`.
 </critical_constraints>
 
@@ -120,6 +120,5 @@ inputs:
 4. **Flow?** -> `SKILL.md`.
 
 **Optimization**:
-- "Telegraphic": "Locate widget. Click Next."
-- No Politeness: "MUST", "DO".
+- Plain imperatives ("Click Next."); keep emphasis for the one rule that is demonstrably ignored without it.
 </reasoning_engine>

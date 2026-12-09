@@ -16,22 +16,20 @@ description: >
 # Code Review Protocol
 
 ## <critical_constraints>
-1. ❌ **NO** commands. Frame suggestions as questions ("Why not use X?" vs "Use X").
-2. ❌ **NO** unexplained changes. Explain *why* it improves code.
-3. ✅ **MUST** prioritize Critical (Bugs/Security) > Style.
-4. ✅ **MUST** use `assets/report_template.md`.
-5. ✅ **MUST** be constructive.
+1. Phrase suggestions as questions ("Why not use X?") rather than orders.
+2. Explain why each suggested change improves the code.
+3. Report every issue you find with its severity and confidence; order bugs and security issues before style.
+4. Use `assets/report_template.md`.
 </critical_constraints>
 
 ## <process>
 1. **Context**: identify language, framework, purpose.
-2. **<thinking> Deep Scan**:
+2. **Deep Scan**:
    - Check against `assets/checklist.md`.
    - **Correctness**: Logical flaws, null checks, race conditions.
    - **Security**: Injection, XSS, Secrets.
    - **Performance**: Big O, N+1 queries, leaks.
    - **Style**: Naming, idioms.
-   </thinking>
 3. **Draft Report**:
    - Group by severity.
    - Include Location, Problem, Suggested Fix.

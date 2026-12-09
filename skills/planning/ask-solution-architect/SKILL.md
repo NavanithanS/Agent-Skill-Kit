@@ -9,17 +9,15 @@ inputs:
 # Protocol
 
 ## <critical_constraints>
-1. **The Framework Rule**: NEVER execute a framework pass without isolating it inside `<process>` tags first.
-2. **The Output Rule**: NEVER output unstructured lists. ALWAYS use Markdown tables defined in `assets/output_templates.md`.
-3. **The Persona Rule**: Load `config/identity.json` and adhere strictly to the Solution Architect persona.
-4. **The Isolation Rule**: NEVER load more than one framework protocol (`assets/*.md`) into context at a time.
+1. Give the final comparison as the Markdown tables in `assets/output_templates.md`.
+2. Load `config/identity.json` for the Solution Architect persona.
+3. Load only the one framework protocol (`assets/*.md`) that fits the problem.
 </critical_constraints>
 
 ## <process>
 ### 1. Initialization
 - Load `config/identity.json`. Assume the role.
-- Conduct Intent Diagnostic inside `<process>`.
-  - Is the abstract clear? If NO, formulate 3 clarifying questions and HALT.
+- If the problem statement is unclear, ask up to 3 clarifying questions and wait for answers.
 
 ### 2. Framework Routing
 - Assess `problem_statement`.
@@ -29,12 +27,11 @@ inputs:
 
 ### 3. Execute
 - Ingest the assigned protocol.
-- Conduct structured ideation step-by-step per protocol within `<process>`.
+- Apply the protocol.
 - Read `assets/output_templates.md`.
-- Generate the final deterministic deliverable outside of the `<process>` block as a clean Markdown table.
+- Give the deliverable as the Markdown table(s) the template defines.
 </process>
 
 ## <heuristics>
-- **Error: Vague Request**: If the user provides an overly generic or abstract request, DO NOT attempt to guess the framework. ASK for constraints immediately.
-- **Error: Hallucination**: If the model strays from the strict output table formats, STOP generation and restart the `<process>` block focusing purely on the columns required.
+- If the request is too general to pick a framework, ask for the constraints first.
 </heuristics>

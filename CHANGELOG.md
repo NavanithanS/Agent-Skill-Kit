@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Improvements
+- **Skill token limits**: `ask-impact-sentinel`, `ask-commit-assistance` and `ask-shadcn-mechanic` are back under the 700-token limit, so `ask skill lint` passes 43/43. impact-sentinel's indexing review now lives in `references/indexing-review.md` and loads only when a change touches a query. No behaviour rules were removed.
+
+### Bug Fixes
+- **CI: manifest check always failed.** `ask skill compile` stamped the current time into `skills/manifest.json`, so the "manifest is up to date" check saw a diff on every run. Compile now keeps the old timestamp when the skills haven't changed.
+
 ## [0.10.1] - 2026-10-04
 
 ### New Skills
