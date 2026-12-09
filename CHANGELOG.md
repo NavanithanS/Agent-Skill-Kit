@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Improvements
+- **Skill token limits**: `ask-impact-sentinel`, `ask-commit-assistance` and `ask-shadcn-mechanic` are back under the 700-token limit, so `ask skill lint` passes 43/43. impact-sentinel's indexing review now lives in `references/indexing-review.md` and loads only when a change touches a query. No behaviour rules were removed.
+
 ## [0.10.1] - 2026-10-04
 
 ### New Skills

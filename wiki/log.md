@@ -268,3 +268,9 @@ Open: `PUBLISHING.md` says to tag `vX.Y.Z`, but existing tags have no `v` (`0.10
 - owasp-security-review: "no false positives" becomes evidence plus confidence, with unconfirmed findings listed separately. smart-booking-test: persona line removed. laravel-architect: `$dates` marked legacy-driver only. unit-test-generation: mocks unless the project says a suite runs against a real service.
 - wiki-init: Deep Auto-Ingestion moved to `resources/auto-ingestion.md` (already excluded from the site); SKILL.md is 683 tokens, under its 700 limit.
 - Tests 64 passed. `ask validate` 43/43. `ask skill lint` 40/43: commit-assistance, impact-sentinel and shadcn-mechanic over the limit (all three were before). `ask test`: no miss or collision involves a changed description.
+
+## [2026-12-09] update | Token limits: commit-assistance, impact-sentinel, shadcn-mechanic
+- impact-sentinel: the indexing review procedure, output table and migration example moved to `references/indexing-review.md`. SKILL.md keeps the 3 rules, the heuristics and a short core protocol, and says to read the reference when a change touches a query. The before/after code example is gone; its lesson (prefer additive changes to a shared function) is one line in the core protocol.
+- commit-assistance: each rule stated once. The constraints hold the rules, the workflow holds only the order of steps, and the `<commands>` and `<safety_scan>` blocks were folded into the workflow. Still commits only when the user asks.
+- shadcn-mechanic: wording tightened ("flawless", "perfectly", "carefully" dropped); no behaviour rule removed.
+- Tests 64 passed. `ask validate` 43/43. `ask skill lint` 43/43 (warnings only).
