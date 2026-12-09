@@ -1,6 +1,6 @@
 name: ask-shadcn-mechanic
 version: 1.0.0
-description: Expert maintenance skill for shadcn/ui. Handles component customization, responsive layout debugging, and Form/Zod wiring while strictly enforcing UI/UX design integrity.
+description: 'Maintenance for shadcn/ui components: customization, responsive layout debugging and Form/Zod wiring, keeping the design system intact.'
 category: coding
 agents:
   - gemini

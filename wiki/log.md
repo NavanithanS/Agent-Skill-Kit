@@ -232,3 +232,17 @@ Open: `PUBLISHING.md` says to tag `vX.Y.Z`, but existing tags have no `v` (`0.10
 - Tap updated by hand with `update_homebrew.py --tap ~/development/homebrew-Agent-Skill-Kit --push`. Before the push, the sha256 `794de51f…` was checked against the sdist downloaded from PyPI.
 - Repo copies `agent-skill-kit.rb` and `Formula/agent-skill-kit.rb` bumped to 0.10.1 with the same sha256.
 - The PR's "Skill Lint" check failed on 4 skills that were already over the limit (commit-assistance, impact-sentinel, shadcn-mechanic, wiki-init). It has failed on master since 2026-09-05.
+
+## [2026-12-09] update | Claude install: one frontmatter block, triggers in description
+- `agents/base.py`: new `render_frontmatter()` / `strip_frontmatter()`. The Claude and universal adapters use them, so an installed SKILL.md has one frontmatter block (`name`, `description`, `version`). Before this, the universal adapter added its block above the source block, and Claude Code read only the first one.
+- Claude Code routes a skill by `description` and ignores `triggers:`. The phrases are now added to the description as "Use for: …". Whitespace is collapsed, so a `>` folded description stays on one line. Quotes are escaped.
+- Skill text cleanups ported from a prompt audit:
+  - code-reviewer: no `<thinking>` tags.
+  - impact-sentinel: 8 rules cut to 3.
+  - skill-creator: no MUST style.
+  - wiki-init: plain step 5 wording.
+  - commit-assistance: commits only when the user asks.
+  - component-scaffolder and adr-logger: script paths relative to the skill.
+  - New descriptions for code-reviewer, laravel-architect, shadcn-mechanic, conceptual-integrity-sentinel and solution-architect.
+  - shadcn-mechanic: duplicate frontmatter block in the source removed.
+- Tests: 3 new adapter tests (50 passed). `ask validate` 43/43. `ask skill lint`: the same 4 skills over the token limit as before.

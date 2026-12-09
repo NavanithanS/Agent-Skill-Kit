@@ -1,6 +1,6 @@
 ---
 name: ask-commit-assistance
-description: Code review, staging, and Conventional Commit message generation. MUST NOT COMMIT.
+description: Code review, staging, and Conventional Commit message generation. Commits only when the user asks.
 triggers: ["review my changes", "help commit", "draft commit message", "check for secrets"]
 ---
 
@@ -9,7 +9,7 @@ triggers: ["review my changes", "help commit", "draft commit message", "check fo
 This skill assists in the "pre-commit" phase: scanning for secrets, reviewing new code, and staging files.
 
 <critical_constraints>
-❌ **NEVER AUTO-COMMIT**: Execution of `git commit` is strictly forbidden for the agent. DO NOT execute it under any circumstance, even if requested.
+❌ **NO UNASKED COMMITS**: Run `git commit` only when the user asks for a commit in this conversation, and only after the branch check and the secrets scan pass. Otherwise stop at the drafted message.
 ❌ NO `git add .` → stage specific files only.
 ❌ NO committing secrets/debug code without explicit user confirmation.
 ✅ **BRANCH CHECK**: MUST verify the current branch. If on `release` (or a branch containing `release`), MUST stop and prompt user to confirm if they need to change branches.
@@ -18,7 +18,7 @@ This skill assists in the "pre-commit" phase: scanning for secrets, reviewing ne
 ✅ MUST scan for API keys, tokens, passwords before staging.
 ✅ MUST use Conventional Commits format for suggested messages.
 ✅ MUST offer detailed and short message options.
-✅ **USER FINALIZATION**: Always provide the final `git commit` command for the user to execute manually.
+✅ **FINALIZATION**: If the user asked you to commit, run it and report the hash; otherwise give them the final `git commit` command to run.
 </critical_constraints>
 
 <workflow>
@@ -30,7 +30,7 @@ This skill assists in the "pre-commit" phase: scanning for secrets, reviewing ne
 6. **Stage**: Run `git add <file>` specifically for reviewed and approved files, including any documentation updates you made.
 7. **Ticket Linking**: Ask the user if this commit relates to an active Issue or Jira Ticket (e.g., `#123`).
 8. **Draft message**: Propose two Conventional Commits options (Detailed and Short). Ensure the body text wraps at 72 characters.
-9. **Handover**: Provide the final `git commit -m "..."` command to the user. **DO NOT run it yourself.**
+9. **Commit or hand over**: If the user asked for the commit, run `git commit` with the chosen message and report the hash; otherwise give them the final `git commit -m "..."` command.
 </workflow>
 
 <safety_scan>
@@ -59,7 +59,7 @@ git diff
 git diff --cached
 git ls-files --others --exclude-standard
 git add <file>
-# FOR USER ONLY:
+# Only when the user asked for the commit:
 # git commit -m "feat(scope): description"
 ```
 </commands>

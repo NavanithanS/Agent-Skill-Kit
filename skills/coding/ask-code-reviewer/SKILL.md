@@ -25,13 +25,12 @@ description: >
 
 ## <process>
 1. **Context**: identify language, framework, purpose.
-2. **<thinking> Deep Scan**:
+2. **Deep Scan**:
    - Check against `assets/checklist.md`.
    - **Correctness**: Logical flaws, null checks, race conditions.
    - **Security**: Injection, XSS, Secrets.
    - **Performance**: Big O, N+1 queries, leaks.
    - **Style**: Naming, idioms.
-   </thinking>
 3. **Draft Report**:
    - Group by severity.
    - Include Location, Problem, Suggested Fix.

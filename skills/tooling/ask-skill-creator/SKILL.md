@@ -50,7 +50,7 @@ inputs:
 
 ### 2. Protocol Design (SKILL.md)
 - **Frontmatter**: Define `inputs` and `permissions` explicitly.
-- **Critical Constraints**: Define 3-5 "NEVER/ALWAYS" rules specific to the domain.
+- **Critical Constraints**: State the few domain rules that must not bend (destructive or irreversible actions, safety), each with its reason, in plain wording.
 - **Process**:
   - **Initialization**: Load config. Calculate derived state.
   - **Detection**: How to identify the environment context.
@@ -121,5 +121,5 @@ inputs:
 
 **Optimization**:
 - "Telegraphic": "Locate widget. Click Next."
-- No Politeness: "MUST", "DO".
+- Plain imperatives ("Click Next."); keep emphasis for the one rule that is demonstrably ignored without it.
 </reasoning_engine>

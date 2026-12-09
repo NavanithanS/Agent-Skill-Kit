@@ -19,7 +19,7 @@ triggers: ["log adr", "record decision", "create decision record", "choosing tec
 
 <usage>
 ```bash
-python skills/planning/ask-adr-logger/scripts/create_adr.py --title "Use Tailwind CSS"
+python scripts/create_adr.py --title "Use Tailwind CSS"
 ```
 Creates: `docs/ADR/001-use-tailwind-css.md`
 </usage>

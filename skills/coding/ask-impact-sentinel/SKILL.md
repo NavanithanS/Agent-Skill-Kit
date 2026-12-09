@@ -9,13 +9,8 @@ A skill focused on impact analysis, breaking change detection, strategic databas
 
 <critical_constraints>
 - ❌ NEVER introduce breaking changes to shared functions without verifying all dependents.
-- ❌ NEVER optimize code at the expense of existing functionality or stability.
-- ❌ DO NOT perform database operations without considering performance and indexing.
-- ❌ NEVER skip the indexing review when a feature touches database queries.
-- ✅ ALWAYS identify dependencies before modifying core logic.
-- ✅ ALWAYS ensure optimizations are intelligent and verified.
-- ✅ ALWAYS use strategic database access and query design.
-- ✅ ALWAYS perform a full indexing review covering all related models, services, repositories, and tables — not just the modified controller.
+- ✅ Identify a function's callers before changing core logic.
+- ✅ When a feature touches database queries, run the indexing review below across the related models, services, repositories and tables, not just the modified controller.
 </critical_constraints>
 
 <heuristics>

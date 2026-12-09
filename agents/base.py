@@ -5,6 +5,41 @@ from typing import Dict
 from abc import ABC, abstractmethod
 
 
+def strip_frontmatter(text: str) -> str:
+    """Remove a leading YAML frontmatter block, if any."""
+    if text.startswith("---"):
+        end_idx = text.find("\n---", 3)
+        if end_idx != -1:
+            return text[end_idx + 4:].lstrip()
+    return text
+
+
+def _yaml_str(value) -> str:
+    escaped = str(value).replace("\\", "\\\\").replace('"', '\\"')
+    return f'"{escaped}"'
+
+
+def render_frontmatter(skill: Dict) -> str:
+    """Build the single frontmatter block an installed SKILL.md carries.
+
+    Agents route skills by `description` and ignore a `triggers:` field, so
+    trigger phrases are folded into the description. `version` is kept for
+    `list_installed_skills()`.
+    """
+    name = skill.get("name", "Unknown")
+    description = " ".join(str(skill.get("description", "") or "").split())
+    triggers = skill.get("triggers") or []
+    if triggers:
+        description = f"{description.rstrip(' .')}. Use for: {', '.join(triggers)}."
+
+    lines = ["---", f"name: {_yaml_str(name)}", f"description: {_yaml_str(description)}"]
+    if skill.get("version"):
+        # Unquoted: _parse_version() reads the raw value.
+        lines.append(f"version: {skill['version']}")
+    lines.append("---\n")
+    return "\n".join(lines)
+
+
 class BaseAdapter(ABC):
     """Base class for all agent adapters with safe copy behavior."""
     

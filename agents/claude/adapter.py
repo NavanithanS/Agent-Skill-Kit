@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Dict
 
-from agents.base import BaseAdapter
+from agents.base import BaseAdapter, render_frontmatter, strip_frontmatter
 from ask.utils.skill_registry import get_skill_readme
 
 
@@ -34,30 +34,10 @@ class ClaudeAdapter(BaseAdapter):
         
         Claude Code uses SKILL.md files within a dedicated subdirectory.
         """
-        name = skill.get("name", "Unknown")
-        description = skill.get("description", "")
-        readme = get_skill_readme(skill) or ""
-        
-        # Strip existing frontmatter from readme if present to prevent parsing issues
-        if readme.startswith("---"):
-            end_idx = readme.find("---", 3)
-            if end_idx != -1:
-                readme = readme[end_idx+3:].lstrip()
-        
-        # Build YAML frontmatter
-        frontmatter = [
-            "---",
-            f'name: "{name}"',
-            f'description: "{description}"'
-        ]
-        
-        if skill.get("triggers"):
-            triggers_str = ", ".join(f'"{t}"' for t in skill["triggers"])
-            frontmatter.append(f'triggers: [{triggers_str}]')
-            
-        frontmatter.append("---\n")
-        
-        sections = frontmatter + [readme]
+        # One frontmatter block; trigger phrases folded into the description
+        # (Claude Code routes by `description` and ignores `triggers:`).
+        readme = strip_frontmatter(get_skill_readme(skill) or "")
+        sections = [render_frontmatter(skill), readme]
         
         # Add references to external files if they exist (now relative to the skill dir)
         if skill.get("_reference"):

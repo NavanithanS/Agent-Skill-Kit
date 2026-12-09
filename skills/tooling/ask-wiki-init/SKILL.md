@@ -39,7 +39,7 @@ wiki/
 ```
 
 ### 4. Deep Auto-Ingestion (Stateful Orchestrator Pattern)
-To bypass LLM output limits and force massive, deep documentation generation, you MUST act as a stateful orchestrator and follow this strict checklist sequence:
+Generate the pages one at a time, tracking progress in a plan file, so a large wiki does not depend on one long reply:
 1. **Analyze Codebase**: Read `README.md` and *any* other `.md` files in the root. You MUST also actively read `composer.json`, `package.json`, `docker-compose.yml`, `.env.example`, or similar manifest files to explicitly identify the frameworks, dependencies, and tech stack (e.g., Laravel, Vue, React). Scan source directories (`app/`, `src/`, `resources/`) to map domain entities, services, and integrations.
 2. **Create Plan**: Create a temporary file at `wiki/INGESTION_PLAN.md` explicitly listing **7 to 15 deep pages** you intend to generate. Plan pages **by category**:
    - **Architecture** (2-4 pages): `tech-stack.md` (MANDATORY), `request-flow.md`, `routing.md`, etc.

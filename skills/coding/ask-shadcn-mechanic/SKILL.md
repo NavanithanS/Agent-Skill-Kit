@@ -1,10 +1,5 @@
 ---
 name: ask-shadcn-mechanic
-description: Expert maintenance skill for shadcn/ui. Handles component customization, responsive layout debugging, and Form/Zod wiring while strictly enforcing UI/UX design integrity.
----
-
----
-name: ask-shadcn-mechanic
 description: shadcn/ui maintenance, customization, layout debugging, Form/Zod wiring, and design integrity.
 triggers: ["fix layout", "add variant", "debug tailwind", "update shadcn", "dark mode bug", "fix form validation", "responsive shadcn issue"]
 ---

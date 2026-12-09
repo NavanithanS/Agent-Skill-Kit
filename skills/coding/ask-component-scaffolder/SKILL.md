@@ -12,7 +12,7 @@ triggers: ["create component", "scaffold ui", "generate component", "add react c
 
 <usage>
 ```bash
-python skills/coding/ask-component-scaffolder/scripts/scaffold_component.py --name "ComponentName"
+python scripts/scaffold_component.py --name "ComponentName"
 ```
 </usage>
 

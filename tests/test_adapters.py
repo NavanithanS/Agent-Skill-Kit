@@ -50,6 +50,28 @@ def test_claude_transform():
     assert 'description: "A test skill"' in content
     assert "---" in content
 
+def test_claude_transform_folds_triggers_into_description():
+    """Claude Code ignores `triggers:`, so phrases must land in the description."""
+    adapter = ClaudeAdapter()
+    skill = {
+        "name": "test-skill",
+        "description": "A test skill.",
+        "triggers": ["review my code", "check this PR"],
+    }
+    content = adapter.transform(skill)
+
+    assert 'description: "A test skill. Use for: review my code, check this PR."' in content
+    assert "triggers:" not in content
+    assert content.count("---") == 2
+
+def test_claude_transform_escapes_quotes():
+    """A description with double quotes must stay valid YAML."""
+    adapter = ClaudeAdapter()
+    skill = {"name": "test-skill", "description": 'Finds "dead code".'}
+    content = adapter.transform(skill)
+
+    assert 'description: "Finds \\"dead code\\"."' in content
+
 def test_base_copy_skill(tmp_path):
     """Test safe copy logic in BaseAdapter."""
     target_dir = tmp_path / "target"
@@ -102,3 +124,17 @@ def test_install_resources(tmp_path):
     result = adapter.install_resources(skill, target_dir)
     assert result["conflict"] is False
     assert (target_dir / "scripts" / "helper.py").exists()
+
+def test_universal_transform_has_single_frontmatter(tmp_path):
+    """SKILL.md's own frontmatter must not be repeated under the generated one."""
+    from agents.universal.adapter import UniversalAdapter
+    md = tmp_path / "SKILL.md"
+    md.write_text('---\nname: s\ndescription: d\ntriggers: ["x"]\n---\n\nBody text\n')
+    skill = {"name": "s", "description": "d", "triggers": ["x"], "version": "1.0.0",
+             "_instruction_file": str(md)}
+    content = UniversalAdapter(use_global=True).transform(skill)
+
+    assert content.count("---") == 2
+    assert 'description: "d. Use for: x."' in content
+    assert "version: 1.0.0" in content
+    assert content.rstrip().endswith("Body text")
