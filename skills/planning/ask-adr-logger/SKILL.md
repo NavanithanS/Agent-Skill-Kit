@@ -5,9 +5,9 @@ triggers: ["log adr", "record decision", "create decision record", "choosing tec
 ---
 
 <critical_constraints>
-✅ MUST use standard ADR format
-✅ MUST include: Title, Context, Decision, Consequences
-✅ MUST auto-number files (001, 002, etc.)
+- If the project already keeps decisions elsewhere (a wiki or a decisions file its AGENTS.md or CLAUDE.md names), record the decision there in its existing format instead of creating `docs/ADR/`.
+- Otherwise use the standard ADR format with Title, Context, Decision and Consequences.
+- Number ADR files in sequence (001, 002, ...).
 </critical_constraints>
 
 <when_to_use>

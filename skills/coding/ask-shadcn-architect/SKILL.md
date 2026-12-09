@@ -5,13 +5,13 @@ triggers: ["shadcn button", "style component", "new ui element", "shadcn compone
 ---
 
 <critical_constraints>
-❌ NO custom `<button>` if shadcn Button exists → import from @/components/ui
-❌ NO manual implementation of standard components → use CLI
-❌ NO hardcoded colors → use semantic (bg-primary, text-muted-foreground)
-✅ MUST check @/components/ui first before creating
-✅ MUST use cn() utility for className merging
-✅ MUST use lucide-react for icons
-✅ MUST look for and utilize official `shadcn/skills` for complex component implementation
+- If the project has its own design system doc (for example `docs/design-system.md`), follow it over the defaults below.
+- Check `@/components/ui` before creating a component; import the shadcn one (such as Button) instead of writing a custom `<button>`.
+- Add missing standard components with the CLI rather than by hand.
+- Use semantic colors (bg-primary, text-muted-foreground), not hardcoded ones.
+- Merge classNames with `cn()`.
+- Use lucide-react for icons.
+- For complex components, check the official `shadcn/skills` guidance if it is available.
 </critical_constraints>
 
 <detection>
@@ -54,7 +54,7 @@ import { Button } from "@/components/ui/button"
 </example>
 
 <theming>
-Use semantic colors from tailwind.config.js:
+Use the semantic colors defined in the project's theme (Tailwind v4: the CSS `@theme`; older projects: tailwind.config.js):
 - bg-primary, text-muted-foreground
 - NOT bg-blue-600, text-gray-500
 → Ensures dark mode compatibility

@@ -1,17 +1,17 @@
 ---
 name: ask-parallel-auditor
-description: Orchestrator skill that splits a target repository into chunks and runs multiple audit subagents in parallel to bypass context limits.
+description: Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a general repo audit, use improve.
 ---
 
 # ask-parallel-auditor
 
-An orchestrator skill designed to bypass single-agent context limits by chunking repositories and spawning parallel subagents to conduct massive audits.
+An orchestrator skill that chunks a large repository and runs audit subagents on the chunks in parallel.
 
 ## Purpose
 
 Use it for repository-wide scans that split into sizeable, independent chunks (for example, hundreds of files across unrelated modules).
 
-`ask-parallel-auditor` implements the **Hierarchical Multi-Agent System (HMAS)** pattern. It acts as the Strategy Layer Orchestrator. It does not read the files itself. Instead, it chunks the repository and spawns multiple, isolated subagents (like `ask-owasp-security-review`).
+`ask-parallel-auditor` implements the **Hierarchical Multi-Agent System (HMAS)** pattern. It acts as the Strategy Layer Orchestrator: it chunks the repository and spawns isolated subagents (like `ask-owasp-security-review`) on the chunks.
 
 <critical_constraints>
 - Do not modify source code or logic; this is a read-only audit.

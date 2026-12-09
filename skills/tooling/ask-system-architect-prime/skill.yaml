@@ -1,7 +1,7 @@
 name: ask-system-architect-prime
 version: 1.0.0
 category: tooling
-description: Principal Software Architect for repository audits, complexity analysis, and actionable refactoring recommendations
+description: Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. For a general repo audit or improvement plans, use improve
 tags:
   - architecture
   - code-review

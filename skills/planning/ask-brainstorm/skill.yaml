@@ -1,6 +1,6 @@
 name: ask-brainstorm
 version: 1.0.0
-description: Explores user intent, requirements, and design before implementation. Required before any creative work.
+description: Explores user intent, requirements, and design before implementation, when the user asks to brainstorm or the requirements are unclear.
 category: planning
 agents:
   - gemini

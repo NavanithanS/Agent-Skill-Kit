@@ -9,11 +9,10 @@ permissions:
 ---
 
 <critical_constraints>
-1. **Idempotent**: NEVER overwrite existing `wiki/`. If exists → STOP, inform user.
-2. **Smart Inject**: Use `<!-- ASK:wiki-rules:start -->` / `<!-- ASK:wiki-rules:end -->` delimiters in agent config files. Replace if exists; append if not.
-3. **Domain-Aware**: MUST detect project type → customize SCHEMA.md entity types.
-4. **Read Pattern**: Read `references/llm-wiki.md` before scaffolding. Understand layers (sources, wiki, schema) and ops (ingest, query, lint).
-5. **Config**: MUST load `config/identity.json` (Persona) and `config/settings.yaml` (Targets).
+1. **Idempotent**: If `wiki/` exists, stop and tell the user; never overwrite it.
+2. **Smart inject**: Wrap injected rules in `<!-- ASK:wiki-rules:start -->` / `<!-- ASK:wiki-rules:end -->`; replace the block if present, append if not.
+3. **Domain-aware**: Fit the SCHEMA.md entity types to the project type.
+4. **Read the pattern**: Read `references/llm-wiki.md` before scaffolding (layers: sources, wiki, schema; ops: ingest, query, lint).
 </critical_constraints>
 
 <process>
@@ -38,26 +37,8 @@ wiki/
 ├── overview.md   # Will be populated in next step
 ```
 
-### 4. Deep Auto-Ingestion (Stateful Orchestrator Pattern)
-Generate the pages one at a time, tracking progress in a plan file, so a large wiki does not depend on one long reply:
-1. **Analyze Codebase**: Read `README.md` and *any* other `.md` files in the root. You MUST also actively read `composer.json`, `package.json`, `docker-compose.yml`, `.env.example`, or similar manifest files to explicitly identify the frameworks, dependencies, and tech stack (e.g., Laravel, Vue, React). Scan source directories (`app/`, `src/`, `resources/`) to map domain entities, services, and integrations.
-2. **Create Plan**: Create a temporary file at `wiki/INGESTION_PLAN.md` explicitly listing **7 to 15 deep pages** you intend to generate. Plan pages **by category**:
-   - **Architecture** (2-4 pages): `tech-stack.md` (MANDATORY), `request-flow.md`, `routing.md`, etc.
-   - **Modules** (2-5 pages): one per major feature area or domain module.
-   - **Entities** (1-3 pages): key data models, their relationships, and schemas.
-   - **Integrations** (1-3 pages): external APIs, payment gateways, third-party services.
-   Complex projects should target the upper range (12-15 pages). Simple projects may use 7-10.
-3. **Sequential Execution**: Generate the pages listed in `INGESTION_PLAN.md` one at a time, without waiting for the user between pages. Check off each page in `INGESTION_PLAN.md` when it is written, and continue until every page is checked off.
-   - **Every page** MUST end with a `## See also` section containing standard relative markdown links to related pages.
-   - **Architecture pages** SHOULD include ASCII layered diagrams where the system has distinct layers (frontend → bridge → backend → database).
-4. **Write `overview.md`**: This page MUST follow a strict structure:
-   - `## What it is` — one-paragraph project description.
-   - `## Who it's for` — target audiences (e.g., admins, end users, API consumers).
-   - `## Core capabilities` — bullet list of major features.
-   - `## Key numbers` — hard metrics extracted from the codebase (e.g., "85 models", "73 controllers", "18 services").
-   - `## See also` — cross-links to related wiki pages.
-5. **Core Files Recovery**: You MUST modify the existing `README.md` and `AGENTS.md` (or generate them if sparse/missing) to properly integrate the wiki. In `README.md`, do NOT just dump a link; instead, create a clean, professional section like `## AI Knowledge Base` with a bullet point `📖 [Explore the Wiki](wiki/index.md)`.
-6. **Finalize**: Populate `index.md` using markdown tables (`| Page | Summary |`) grouped by category. Then delete `wiki/INGESTION_PLAN.md`.
+### 4. Deep Auto-Ingestion
+Read `resources/auto-ingestion.md` and follow it: plan 7-15 pages in `wiki/INGESTION_PLAN.md`, write them one at a time, write `overview.md`, link the wiki from `README.md` and `AGENTS.md`, fill `index.md`, then delete the plan file.
 
 ### 5. Inject Rules
 Read `resources/wiki-rules.md`. For each existing config from `config/settings.yaml` (`target_configs`):
@@ -75,5 +56,5 @@ List all scaffolded files, generated content pages, and updated configs.
 <heuristics>
 - **No README**: Use directory name as project name.
 - **Monorepo**: Ask user which package the wiki covers.
-- **Existing `wiki/` with different structure**: DO NOT modify. Inform user.
+- **Existing `wiki/` with a different structure**: leave it unchanged and tell the user.
 </heuristics>

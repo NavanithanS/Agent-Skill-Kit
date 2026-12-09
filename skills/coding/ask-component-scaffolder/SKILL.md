@@ -9,9 +9,9 @@ For projects without Tailwind. If the project uses Tailwind or shadcn/ui (`compo
 </scope>
 
 <critical_constraints>
-✅ MUST define Props interface
-✅ MUST use CSS Modules (prevent global pollution)
-✅ MUST include at least one test (renders correctly)
+- Define a Props interface.
+- Use CSS Modules, so styles don't leak globally.
+- Include at least one render test.
 </critical_constraints>
 
 <usage>

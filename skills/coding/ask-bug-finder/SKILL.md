@@ -5,12 +5,11 @@ triggers: ["help find this bug", "debug this error", "why is this failing", "sys
 ---
 
 <critical_constraints>
-❌ NO fixing without reproducing first
-❌ NO changing random things hoping it works
-❌ NO fixing symptoms instead of root cause
-✅ MUST read full error message including stack trace
-✅ MUST form hypothesis before making changes
-✅ MUST write test after fixing to prevent recurrence
+- Reproduce the bug before you fix it.
+- Read the full error message and stack trace.
+- Form a hypothesis before you change code, and change one thing at a time.
+- Fix the root cause, not the symptom.
+- Add a test that fails without the fix.
 </critical_constraints>
 
 <process>

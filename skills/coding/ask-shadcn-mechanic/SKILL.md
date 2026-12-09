@@ -5,11 +5,12 @@ triggers: ["fix layout", "add variant", "debug tailwind", "update shadcn", "dark
 ---
 
 <critical_constraints>
-❌ NO arbitrary inline styles (`style={{...}}`) → Always use Tailwind utilities and `cn()`.
-❌ NO breaking a11y → Preserve Radix UI accessibility primitives (aria-attributes, focus management) when modifying components.
-✅ MUST use `class-variance-authority` (cva) when expanding standard components with new visual variants.
-✅ MUST verify responsive breakpoints (`sm:`, `md:`, `lg:`) and target dark mode (`dark:`) when resolving layout/color bugs.
-✅ MUST utilize `tailwind-merge` (via `cn()`) gracefully when overriding styles from parent components.
+- If the project has its own design system doc (for example `docs/design-system.md`), follow it over the defaults below.
+- Use Tailwind utilities and `cn()`, not inline `style={{...}}`.
+- Keep Radix UI accessibility primitives (aria attributes, focus management) intact when you modify components.
+- Add new visual variants through `class-variance-authority` (cva).
+- When fixing layout or color bugs, check the responsive breakpoints (`sm:`, `md:`, `lg:`) and dark mode (`dark:`).
+- Merge parent overrides through `cn()` (tailwind-merge).
 </critical_constraints>
 
 <design_integrity>

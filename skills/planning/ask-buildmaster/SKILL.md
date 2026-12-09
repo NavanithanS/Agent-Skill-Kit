@@ -5,11 +5,11 @@ triggers: ["plan this epic", "break into tickets", "project management"]
 ---
 
 <critical_constraints>
-1. ❌ NO clear scope? Ask "What problem does this solve?".
-2. ❌ NO XL tickets (>5 days). MUST split them.
-3. ✅ MUST define DoD with measurable criteria.
-4. ✅ MUST add glue tickets (migrations, docs, CI).
-5. ✅ MUST maintain `.docs/epic-context.md`.
+1. If the scope is unclear, ask "What problem does this solve?"
+2. Split any ticket over 5 days (XL).
+3. Give each epic a definition of done with measurable criteria.
+4. Add glue tickets (migrations, docs, CI).
+5. Keep the epic context in the project's existing planning docs or wiki if it has them; otherwise in `.docs/epic-context.md`.
 </critical_constraints>
 
 <heuristics>
@@ -54,7 +54,7 @@ AC: [Testable items]
 </orchestration_modes>
 
 <context_bundle>
-Update `.docs/epic-context.md`:
+Update the epic context file:
 - Phase, Status (Done/Todo)
 - Decisions, Blockers, Risks
 </context_bundle>

@@ -258,3 +258,13 @@ Open: `PUBLISHING.md` says to tag `vX.Y.Z`, but existing tags have no `v` (`0.10
 - python-refactor: commits only when the user asks (matches commit-assistance).
 - component-scaffolder: scoped to projects without Tailwind; shadcn projects use ask-shadcn-architect.
 - Tests 64 passed. `ask validate` 43/43. `ask skill lint` 39/43: wiki-init still over its limit (it was before), and skill-creator is 1032 tokens against a 1000 recommendation (warning only).
+
+## [2026-12-09] update | Prompt audit follow-up: routing, decision logs, plain constraints
+- Repo-audit routing: system-architect-prime (architecture score and Burn List), conceptual-integrity-sentinel (dead code and abstraction bloat) and parallel-auditor (explicit parallel or chunked audits only) now have narrow descriptions and triggers and point general repo audits to `improve`. Their descriptions changed in both `skill.yaml` and SKILL.md.
+- brainstorm: no longer "required before any creative work"; used when the user asks to brainstorm or the requirements are unclear.
+- Decision logs: project-memory, adr-logger and buildmaster use the project's existing decision log, ADR folder or wiki when it has one, and fall back to their own files otherwise.
+- Project conventions first: laravel-architect, shadcn-architect and shadcn-mechanic follow the project's own instructions or design-system doc over their defaults. shadcn-architect reads theme colors from the project theme (Tailwind v4 `@theme` or tailwind.config.js).
+- `❌ NO / ✅ MUST` constraint markers rewritten as plain statements in adr-logger, readme-gardener, component-scaffolder, buildmaster, system-architect-prime, unit-test-generation, bug-finder, explaining-code, conceptual-integrity-sentinel, shadcn-mechanic, shadcn-architect and smart-booking-test. Bad/Good example markers kept.
+- owasp-security-review: "no false positives" becomes evidence plus confidence, with unconfirmed findings listed separately. smart-booking-test: persona line removed. laravel-architect: `$dates` marked legacy-driver only. unit-test-generation: mocks unless the project says a suite runs against a real service.
+- wiki-init: Deep Auto-Ingestion moved to `resources/auto-ingestion.md` (already excluded from the site); SKILL.md is 683 tokens, under its 700 limit.
+- Tests 64 passed. `ask validate` 43/43. `ask skill lint` 40/43: commit-assistance, impact-sentinel and shadcn-mechanic over the limit (all three were before). `ask test`: no miss or collision involves a changed description.

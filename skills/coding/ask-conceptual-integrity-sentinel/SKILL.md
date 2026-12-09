@@ -1,16 +1,15 @@
 ---
 name: ask-conceptual-integrity-sentinel
-description: Audit repos for architectural drift, dead code, and abstraction bloat.
-triggers: ["study this repo", "audit for complexity", "why is codebase fragile", "find dead code"]
+description: Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For a general repo audit, use improve.
+triggers: ["find dead code", "abstraction bloat", "audit for complexity", "why is codebase fragile"]
 ---
 
 <critical_constraints>
-❌ NO hallucinating purpose of ambiguous code → flag as "High Entropy"
-❌ NO suggesting more abstraction → suggest removal/simplification
-❌ NO guessing untraceable calls → mark "Untraceable - Refactor Required"
-✅ MUST surface assumptions explicitly
-✅ MUST generate SENTINEL_REPORT.md
-✅ MUST provide "Burn List" (top 3 files too clever)
+- Where code's purpose is unclear, flag it as "High Entropy" rather than guess.
+- Where a call can't be traced, mark it "Untraceable - Refactor Required".
+- Recommend removal or simplification, not more abstraction.
+- State your assumptions.
+- Write SENTINEL_REPORT.md with a "Burn List" of the top 3 too-clever files.
 </critical_constraints>
 
 <failure_modes>

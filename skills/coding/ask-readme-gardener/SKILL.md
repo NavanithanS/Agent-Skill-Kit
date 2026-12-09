@@ -5,9 +5,9 @@ triggers: ["update readme", "document api", "sync docs", "add to docs"]
 ---
 
 <critical_constraints>
-✅ MUST maintain existing README style and headers
-✅ MUST identify correct section (API Reference, Usage, Features)
-✅ MUST document: method, URL, parameters, response for endpoints
+- Match the README's existing style and headings.
+- Put each update in the section it belongs to (API Reference, Usage, Features).
+- For an endpoint, document the method, URL, parameters and response.
 </critical_constraints>
 
 <workflow>

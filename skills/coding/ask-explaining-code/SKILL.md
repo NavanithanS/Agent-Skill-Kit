@@ -5,12 +5,11 @@ triggers: ["explain this code", "help me understand", "walk me through", "explai
 ---
 
 <critical_constraints>
-❌ NO jargon without explanation
-❌ NO restating code in English only
-✅ MUST pick the format by complexity (format_ladder)
-✅ MUST write prose to ask-ste-writing rules (~80% STE: ≤20-25 words/sentence, active voice, plain words)
-✅ MUST use concrete examples with real values
-✅ MUST explain "why", not only "what"
+- Explain any jargon you use.
+- Explain what the code does and why, not a line-by-line restatement.
+- Pick the format by complexity (format_ladder).
+- Write prose to ask-ste-writing rules (~80% STE: ≤20-25 words/sentence, active voice, plain words).
+- Use concrete examples with real values.
 </critical_constraints>
 
 <scope>

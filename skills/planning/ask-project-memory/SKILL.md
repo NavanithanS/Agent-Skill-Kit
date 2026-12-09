@@ -5,7 +5,8 @@ triggers: ["record decision", "we decided to", "update project memory", "check p
 ---
 
 <critical_constraints>
-- Read `.docs/decisions.md` before you record or rely on a decision.
+- If the project already keeps decisions somewhere (an ADR folder, a wiki, or a decisions file its AGENTS.md or CLAUDE.md names), use that log instead of `.docs/decisions.md`.
+- Read the decision log before you record or rely on a decision.
 - If a request conflicts with a recorded decision, say which decision and ask before you go against it.
 - Append new decisions in the format below.
 </critical_constraints>
