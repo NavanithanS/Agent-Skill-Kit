@@ -25,7 +25,7 @@ ask copy claude --skill ask-bug-finder
 
 ### [ask-code-reviewer](coding/ask-code-reviewer/)
 
-An AI code reviewer that provides constructive feedback on code changes.
+Reviews code changes, PRs or suspected bugs for correctness, security, performance and style, with fixes ranked by severity. Use for: review my code, check this PR, analyze for bugs, code review. Not for applying fixes or building features.
 
 ```bash
 ask copy claude --skill ask-code-reviewer
@@ -33,7 +33,7 @@ ask copy claude --skill ask-code-reviewer
 
 ### [ask-commit-assistance](coding/ask-commit-assistance/)
 
-Assist with code review and staging. NEVER automatically commits.
+Assist with code review and staging. Commits only when the user asks.
 
 ```bash
 ask copy claude --skill ask-commit-assistance
@@ -49,7 +49,7 @@ ask copy claude --skill ask-component-scaffolder
 
 ### [ask-conceptual-integrity-sentinel](coding/ask-conceptual-integrity-sentinel/)
 
-Principal-level engineering agent that audits repositories for architectural drift, bloated abstractions, and "dead code."
+Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For a general repo audit, use improve.
 
 ```bash
 ask copy claude --skill ask-conceptual-integrity-sentinel
@@ -121,7 +121,7 @@ ask copy claude --skill ask-impact-sentinel
 
 ### [ask-laravel-architect](coding/ask-laravel-architect/)
 
-Senior scaffolding skill. Handles SQL vs Mongo (Jenssegers/Official), SoftDeletes, and strict API standards.
+Laravel scaffolding for SQL or MongoDB (official or Jenssegers driver), SoftDeletes, and API standards. Use when scaffolding Laravel controllers, models or migrations, or asking about Eloquent practices.
 
 ```bash
 ask copy claude --skill ask-laravel-architect
@@ -193,7 +193,7 @@ ask copy claude --skill ask-shadcn-architect
 
 ### [ask-shadcn-mechanic](coding/ask-shadcn-mechanic/)
 
-Expert maintenance skill for shadcn/ui. Handles component customization, responsive layout debugging, and Form/Zod wiring while strictly enforcing UI/UX design integrity.
+Maintenance for shadcn/ui components: customization, responsive layout debugging and Form/Zod wiring, keeping the design system intact.
 
 ```bash
 ask copy claude --skill ask-shadcn-mechanic
@@ -243,7 +243,7 @@ ask copy claude --skill ask-adr-logger
 
 ### [ask-brainstorm](planning/ask-brainstorm/)
 
-Explores user intent, requirements, and design before implementation. Required before any creative work.
+Explores user intent, requirements, and design before implementation, when the user asks to brainstorm or the requirements are unclear.
 
 ```bash
 ask copy claude --skill ask-brainstorm
@@ -275,7 +275,7 @@ ask copy claude --skill ask-project-memory
 
 ### [ask-solution-architect](planning/ask-solution-architect/)
 
-Master Ideation and Strategic Architecture skill. Executes professional, multi-perspective ideation sessions utilizing SCAMPER, Six Hats, and Design Thinking.
+Runs structured ideation and architecture sessions (SCAMPER, Six Thinking Hats, Design Thinking) and compares options in tables. Not for code generation.
 
 ```bash
 ask copy claude --skill ask-solution-architect
@@ -309,7 +309,7 @@ ask copy claude --skill ask-context-janitor
 
 ### [ask-parallel-auditor](tooling/ask-parallel-auditor/)
 
-Orchestrator skill that splits a target repository into chunks and runs multiple audit subagents in parallel.
+Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a general repo audit, use improve.
 
 ```bash
 ask copy claude --skill ask-parallel-auditor
@@ -349,7 +349,7 @@ ask copy claude --skill ask-smart-booking-test
 
 ### [ask-system-architect-prime](tooling/ask-system-architect-prime/)
 
-Principal Software Architect for repository audits, complexity analysis, and actionable refactoring recommendations
+Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. For a general repo audit or improvement plans, use improve
 
 ```bash
 ask copy claude --skill ask-system-architect-prime

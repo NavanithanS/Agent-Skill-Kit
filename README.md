@@ -54,10 +54,10 @@ All skills, with a link to each one's reference page. Full index: **[browse the 
 | Skill | Category | What it does |
 |---|---|---|
 | [`ask-bug-finder`](skills/coding/ask-bug-finder/) | coding | Best practices for systematic bug hunting and debugging |
-| [`ask-code-reviewer`](skills/coding/ask-code-reviewer/) | coding | An AI code reviewer that provides constructive feedback on code changes. |
-| [`ask-commit-assistance`](skills/coding/ask-commit-assistance/) | coding | Assist with code review and staging. NEVER automatically commits. |
+| [`ask-code-reviewer`](skills/coding/ask-code-reviewer/) | coding | Reviews code changes, PRs or suspected bugs for correctness, security, performance and style, with fixes ranked by severity. Use for: review my code, check this PR, analyze for bugs, code review. Not for applying fixes or building features. |
+| [`ask-commit-assistance`](skills/coding/ask-commit-assistance/) | coding | Assist with code review and staging. Commits only when the user asks. |
 | [`ask-component-scaffolder`](skills/coding/ask-component-scaffolder/) | coding | Standardizes UI component creation by generating a consistent folder structure and files. |
-| [`ask-conceptual-integrity-sentinel`](skills/coding/ask-conceptual-integrity-sentinel/) | coding | Principal-level engineering agent that audits repositories for architectural drift, bloated abstractions, and "dead code." |
+| [`ask-conceptual-integrity-sentinel`](skills/coding/ask-conceptual-integrity-sentinel/) | coding | Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For a general repo audit, use improve. |
 | [`ask-db-migration-assistant`](skills/coding/ask-db-migration-assistant/) | coding | Ensures safe database schema updates by requiring migration and rollback scripts before execution. |
 | [`ask-docker-expert`](skills/coding/ask-docker-expert/) | coding | Expert guidance on Docker, Docker Compose, and container optimization. Focuses on multi-stage builds and security. |
 | [`ask-effective-llm-coder`](skills/coding/ask-effective-llm-coder/) | coding | Guides the agent in effective LLM-assisted coding using best practices for declarative workflows, simplicity, tenacity, and iterative refinement. |
@@ -66,7 +66,7 @@ All skills, with a link to each one's reference page. Full index: **[browse the 
 | [`ask-flutter-architect`](skills/coding/ask-flutter-architect/) | coding | Senior Flutter skill using FVM. Enforces project-specific standards: Provider, Layer-First Architecture, Stream-based Services, and strict coding conventions. |
 | [`ask-flutter-mechanic`](skills/coding/ask-flutter-mechanic/) | coding | Maintenance skill for Flutter projects using FVM. Handles clean builds, iOS/Android specific fixes, asset generation, and release protocols. |
 | [`ask-impact-sentinel`](skills/coding/ask-impact-sentinel/) | coding | Guidelines for impact analysis, breaking change detection, strategic database design, and comprehensive database indexing review. |
-| [`ask-laravel-architect`](skills/coding/ask-laravel-architect/) | coding | Senior scaffolding skill. Handles SQL vs Mongo (Jenssegers/Official), SoftDeletes, and strict API standards. |
+| [`ask-laravel-architect`](skills/coding/ask-laravel-architect/) | coding | Laravel scaffolding for SQL or MongoDB (official or Jenssegers driver), SoftDeletes, and API standards. Use when scaffolding Laravel controllers, models or migrations, or asking about Eloquent practices. |
 | [`ask-laravel-mechanic`](skills/coding/ask-laravel-mechanic/) | coding | Senior maintenance skill. Enforces "Zero Data Loss" policies and handles Mongo/SQL debugging. |
 | [`ask-nextjs-architect`](skills/coding/ask-nextjs-architect/) | coding | Expert scaffolding for Next.js 14+ (App Router). Enforces Server Components, Server Actions, and SEO best practices. |
 | [`ask-owasp-security-review`](skills/coding/ask-owasp-security-review/) | coding | Conduct a thorough static security review of code, identifying vulnerabilities aligned with OWASP Top 10 risks, with severity ratings and remediation suggestions. |
@@ -75,26 +75,26 @@ All skills, with a link to each one's reference page. Full index: **[browse the 
 | [`ask-refactoring-readability`](skills/coding/ask-refactoring-readability/) | coding | Refactor code to enhance readability, following principles like DRY, meaningful names, and modularization. |
 | [`ask-security-sentinel`](skills/coding/ask-security-sentinel/) | coding | Pre-flight security checker. Scans for exposed secrets and vulnerable patterns properly. |
 | [`ask-shadcn-architect`](skills/coding/ask-shadcn-architect/) | coding | Strictly enforces shadcn/ui patterns, imports, and CLI usage when creating or modifying React UI components. |
-| [`ask-shadcn-mechanic`](skills/coding/ask-shadcn-mechanic/) | coding | Expert maintenance skill for shadcn/ui. Handles component customization, responsive layout debugging, and Form/Zod wiring while strictly enforcing UI/UX design integrity. |
+| [`ask-shadcn-mechanic`](skills/coding/ask-shadcn-mechanic/) | coding | Maintenance for shadcn/ui components: customization, responsive layout debugging and Form/Zod wiring, keeping the design system intact. |
 | [`ask-ste-writing`](skills/coding/ask-ste-writing/) | coding | Rewrites wordy docs, runbooks, PR descriptions and summaries in ~80% ASD-STE100, a controlled language: short sentences, active voice, plain words. |
 | [`ask-unit-test-generation`](skills/coding/ask-unit-test-generation/) | coding | Automates creation of comprehensive unit tests for functions or classes, emphasizing coverage of edge cases and assertions. |
 | [`ask-vue-architect`](skills/coding/ask-vue-architect/) | coding | Expert scaffolding for Vue 3. Specialized for Laravel Inertia stacks, but supports Nuxt/Vite. Enforces Composition API & TypeScript. |
 | [`ask-vue-mechanic`](skills/coding/ask-vue-mechanic/) | coding | Expert maintenance skill for Vue 3 within Laravel Inertia. Fixes navigation reloads, prop mismatches, and reactivity issues. |
 | [`ask-adr-logger`](skills/planning/ask-adr-logger/) | planning | Automatically records Architectural Decision Records (ADRs) when a significant technical decision is made. |
-| [`ask-brainstorm`](skills/planning/ask-brainstorm/) | planning | Explores user intent, requirements, and design before implementation. Required before any creative work. |
+| [`ask-brainstorm`](skills/planning/ask-brainstorm/) | planning | Explores user intent, requirements, and design before implementation, when the user asks to brainstorm or the requirements are unclear. |
 | [`ask-buildmaster`](skills/planning/ask-buildmaster/) | planning | Smart Epic Orchestration Agent - Acts as PM + Tech Lead + Delivery Manager for epic planning, execution, and delivery. |
 | [`ask-hold-code`](skills/planning/ask-hold-code/) | planning | Planning-mode lock that prevents code generation until the user explicitly approves implementation. |
 | [`ask-project-memory`](skills/planning/ask-project-memory/) | planning | Maintains a 'Project Brain' by recording architectural decisions and tech stack choices in a memory file. |
-| [`ask-solution-architect`](skills/planning/ask-solution-architect/) | planning | Master Ideation and Strategic Architecture skill. Executes professional, multi-perspective ideation sessions utilizing SCAMPER, Six Hats, and Design Thinking. |
+| [`ask-solution-architect`](skills/planning/ask-solution-architect/) | planning | Runs structured ideation and architecture sessions (SCAMPER, Six Thinking Hats, Design Thinking) and compares options in tables. Not for code generation. |
 | [`ask-add-agent`](skills/tooling/ask-add-agent/) | tooling | How to add support for new AI code editors to Agent Skill Kit |
 | [`ask-ast-mapper`](skills/tooling/ask-ast-mapper/) | tooling | Read-only subagent designed to generate lightweight AST (Abstract Syntax Tree) dependency maps. |
 | [`ask-context-janitor`](skills/tooling/ask-context-janitor/) | tooling | Aggressive token optimizer and context summarizer for AI orchestrators |
-| [`ask-parallel-auditor`](skills/tooling/ask-parallel-auditor/) | tooling | Orchestrator skill that splits a target repository into chunks and runs multiple audit subagents in parallel. |
+| [`ask-parallel-auditor`](skills/tooling/ask-parallel-auditor/) | tooling | Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a general repo audit, use improve. |
 | [`ask-pdf-processing`](skills/tooling/ask-pdf-processing/) | tooling | PDF text extraction, form filling, and merging using pypdf and pdfplumber |
 | [`ask-skill-capture`](skills/tooling/ask-skill-capture/) | tooling | Meta-skill. Analyzes the current session's lessons and saves them as a permanent reusable skill. |
 | [`ask-skill-creator`](skills/tooling/ask-skill-creator/) | tooling | Teaches AI agents how to create skills for Agent Skill Kit |
 | [`ask-smart-booking-test`](skills/tooling/ask-smart-booking-test/) | tooling | An advanced autonomous testing skill for verifying end-to-end booking flows. Specializes in Flights, Movies, and Tours with integrated Payment Gateway testing. |
-| [`ask-system-architect-prime`](skills/tooling/ask-system-architect-prime/) | tooling | Principal Software Architect for repository audits, complexity analysis, and actionable refactoring recommendations |
+| [`ask-system-architect-prime`](skills/tooling/ask-system-architect-prime/) | tooling | Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. For a general repo audit or improvement plans, use improve |
 | [`ask-wiki-init`](skills/tooling/ask-wiki-init/) | tooling | Scaffolds the LLM Wiki pattern into any project — a persistent, compounding knowledge base maintained by AI agents. |
 
 <!-- SKILLS:END -->
