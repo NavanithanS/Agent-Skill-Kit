@@ -13,7 +13,7 @@ triggers: ["summarize log", "optimize context", "reduce this output"]
 
 <heuristics>
 - massive `.log` file → extract just errors, warnings, and file paths.
-- multiple agent reports → merge into a single, 10-line executive summary.
+- multiple agent reports → merge into one executive summary that keeps every distinct finding and drops repetition.
 - massive `git diff` → output file list and high-level actions only.
 </heuristics>
 
@@ -59,7 +59,7 @@ The AI will output an `OPTIMIZED_CONTEXT.md` file stripping away boilerplate and
 
 - **Never allow write access**: This skill must operate purely as a reader and synthesizer. It must not modify source code.
 - **Instruct strict schemas**: Always tell the janitor the exact JSON or markdown format you want returned.
-- **Use for Subagent Aggregation**: If 5 subagents return 5 full markdown reports, use the context janitor to merge them into a 10-line executive summary.
+- **Use for Subagent Aggregation**: If 5 subagents return 5 full markdown reports, use the context janitor to merge them into one executive summary.
 
 ## Notes
 The agent running this skill should ideally be a smaller, faster model (e.g., Haiku or Flash) as its primary job is parsing and reduction, rather than deep logical reasoning.

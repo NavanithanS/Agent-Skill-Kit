@@ -5,15 +5,14 @@ triggers: ["record decision", "we decided to", "update project memory", "check p
 ---
 
 <critical_constraints>
-✅ MUST read decisions file before starting new tasks
-✅ MUST not violate past decisions
-✅ MUST append new decisions in structured format
+- Read `.docs/decisions.md` before you record or rely on a decision.
+- If a request conflicts with a recorded decision, say which decision and ask before you go against it.
+- Append new decisions in the format below.
 </critical_constraints>
 
 <workflow>
 1. **Read**: Check if `.docs/decisions.md` exists
 2. **Update**: Append new decision in structured format
-3. **Reference**: Read before any new task to ensure consistency
 </workflow>
 
 <format>

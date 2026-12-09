@@ -30,8 +30,8 @@ triggers: ["phrase1", "phrase2"]
 ---
 
 <critical_constraints>
-❌ NO [forbidden pattern]
-✅ MUST [required action]
+- [Rule that must not bend], because [reason from this session].
+- [Required action], because [reason].
 </critical_constraints>
 
 <workflow>

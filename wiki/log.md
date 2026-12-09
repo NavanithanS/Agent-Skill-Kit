@@ -246,3 +246,15 @@ Open: `PUBLISHING.md` says to tag `vX.Y.Z`, but existing tags have no `v` (`0.10
   - New descriptions for code-reviewer, laravel-architect, shadcn-mechanic, conceptual-integrity-sentinel and solution-architect.
   - shadcn-mechanic: duplicate frontmatter block in the source removed.
 - Tests: 3 new adapter tests (50 passed). `ask validate` 43/43. `ask skill lint`: the same 4 skills over the token limit as before.
+
+## [2026-12-09] update | Second prompt audit (target Claude Opus 5.5)
+- solution-architect: no `<process>` reasoning tags in output and no "restart generation" rule. Instructions to write out reasoning can be refused on current models.
+- parallel-auditor: no standing "must delegate" rule and no "your context window will fail" claim. It delegates only when the target splits into large independent chunks, with low spawn counts.
+- effective-llm-coder: plan, "tenacity" and "verify until complete" lines removed; kept "read the error before trying an alternative".
+- docker-expert: pinning rule and template now agree (`node:24-alpine3.22`); obsolete Compose `version` line removed.
+- impact-sentinel: indexing review runs when a change adds or changes a query, not for every module.
+- wiki-init, context-janitor, project-memory, code-reviewer, shadcn-architect: plain wording; janitor drops its 10-line summary cap; code-reviewer asks for every issue with severity and confidence.
+- skill-creator and skill-capture: templates give each rule its reason instead of `NEVER` / `❌ NO / ✅ MUST`.
+- python-refactor: commits only when the user asks (matches commit-assistance).
+- component-scaffolder: scoped to projects without Tailwind; shadcn projects use ask-shadcn-architect.
+- Tests 64 passed. `ask validate` 43/43. `ask skill lint` 39/43: wiki-init still over its limit (it was before), and skill-creator is 1032 tokens against a 1000 recommendation (warning only).

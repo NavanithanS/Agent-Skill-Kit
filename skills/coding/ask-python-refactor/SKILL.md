@@ -9,7 +9,7 @@ triggers: ["refactor python", "improve python code", "make pythonic", "remove co
 ❌ NO single-letter variables (n, x) → use descriptive names
 ❌ NO functions >20 lines → extract smaller functions
 ✅ MUST run tests after every change
-✅ MUST commit frequently for easy rollback
+✅ Keep each change small enough to commit or revert on its own; commit only when the user asks
 </critical_constraints>
 
 <naming>
@@ -46,6 +46,6 @@ def get_user(user_id: int) -> Optional[User]:
 1. Ensure tests exist
 2. Make small changes, verify each step
 3. Run tests after every change
-4. Commit frequently
+4. Keep changes small and separable
 5. Review diff before finalizing
 </workflow>

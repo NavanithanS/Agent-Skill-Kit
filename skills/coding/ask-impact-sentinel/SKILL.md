@@ -19,7 +19,7 @@ A skill focused on impact analysis, breaking change detection, strategic databas
 - If accessing database → Check for missing indexes or potential N+1 issues.
 - If any feature touches a database query → Execute the full Database Indexing Review protocol.
 - If breaking change is unavoidable → Propose a migration path or versioned API.
-- If finalizing a system deployment → You MUST execute live automated validations (Syntax & Terminal Routing).
+- If finalizing a deployment → run the automated validations in Core Protocol step 3 (syntax check and root-route status check).
 </heuristics>
 
 ## Purpose
@@ -70,7 +70,7 @@ def get_user_data(user_id):
 
 ## Database Indexing Review Protocol
 
-For **every** module and controller the sentinel works on, a comprehensive database indexing review is **mandatory**. This analysis must extend beyond the modified file to cover **all related models, services, repositories, and database tables** involved in the request.
+Run this review when a change adds or changes a database query. Cover the related models, services, repositories and tables that the query touches, not only the modified file.
 
 ### Scope of Analysis
 
@@ -164,7 +164,7 @@ public function down(): void
 
 ## Best Practices
 
-- **Comprehensive Verification**: Use automated tests and manual verification for all affected paths. Provide explicit terminal readout blocks proving execution paths.
-- **Maintain Stability**: Treat the current stable state as sacred; change it only with full awareness.
+- **Verification**: Run the automated tests for the affected paths and report their output.
+- **Stability**: Change working behavior only after you know its dependents.
 - **Database Strategy**: Avoid expensive table scans; leverage existing architecture or propose minimal, high-impact improvements.
 - **Index Discipline**: Every new query path must have a corresponding index justification. Every dropped index must be confirmed unused.

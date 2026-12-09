@@ -19,7 +19,7 @@ Active when: `components/ui/` exists, `components.json` exists, or user asks for
 </detection>
 
 <cli_v4_features>
-`shadcn/cli v4` introduces new capabilities that MUST be used when appropriate.
+The shadcn CLI supports:
 
 - **Presets:** Provide styling variation alternatives:
   `npx shadcn@latest add [component-name] --preset [preset]`

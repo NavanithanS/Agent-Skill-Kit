@@ -47,7 +47,7 @@ Generate the pages one at a time, tracking progress in a plan file, so a large w
    - **Entities** (1-3 pages): key data models, their relationships, and schemas.
    - **Integrations** (1-3 pages): external APIs, payment gateways, third-party services.
    Complex projects should target the upper range (12-15 pages). Simple projects may use 7-10.
-3. **Sequential Execution**: You MUST IMMEDIATELY proceed to generate the pages listed in `INGESTION_PLAN.md` **one by one** using separate consecutive tool calls. Do NOT stop and wait for the user. After generating a page, update `INGESTION_PLAN.md` to check it off. You must autonomously loop through the entire plan until every page is checked off.
+3. **Sequential Execution**: Generate the pages listed in `INGESTION_PLAN.md` one at a time, without waiting for the user between pages. Check off each page in `INGESTION_PLAN.md` when it is written, and continue until every page is checked off.
    - **Every page** MUST end with a `## See also` section containing standard relative markdown links to related pages.
    - **Architecture pages** SHOULD include ASCII layered diagrams where the system has distinct layers (frontend → bridge → backend → database).
 4. **Write `overview.md`**: This page MUST follow a strict structure:
