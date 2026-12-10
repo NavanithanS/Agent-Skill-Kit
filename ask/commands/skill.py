@@ -26,7 +26,7 @@ def lint(strict: bool, skill_name: str):
     
     Checks:
     - Token count (≤500 OK, 501-700 warning, >700 error)
-    - Required <critical_constraints> block
+    - A rules section: <critical_constraints> block or '## Rules'
     - Verbose language patterns
     
     Examples:

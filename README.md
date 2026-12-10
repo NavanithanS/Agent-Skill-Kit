@@ -590,14 +590,15 @@ triggers: ["trigger phrase 1", "trigger phrase 2"]
 ---
 
 <critical_constraints>
-❌ NO forbidden actions
-✅ MUST required actions
+- Each rule stated plainly, with its reason.
 </critical_constraints>
 
 <heuristics>
 - condition → action
 </heuristics>
 ```
+
+`ask skill lint` accepts either a `<critical_constraints>` block or a plain `## Rules` section.
 
 ## 🧩 Design Principles
 

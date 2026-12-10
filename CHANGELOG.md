@@ -4,6 +4,7 @@
 
 ### Improvements
 - **Skill token limits**: `ask-impact-sentinel`, `ask-commit-assistance` and `ask-shadcn-mechanic` are back under the 700-token limit, so `ask skill lint` passes 43/43. impact-sentinel's indexing review now lives in `references/indexing-review.md` and loads only when a change touches a query. No behaviour rules were removed.
+- **`ask skill lint` style messages**: "we recommend", "you should" and "consider using" now say "state the rule plainly, with its reason" instead of "use ✅ MUST instead". The rules check accepts a `<critical_constraints>` block or a plain `## Rules` section. The README format example drops the ❌ NO / ✅ MUST markers.
 
 ### Bug Fixes
 - **CI: manifest check always failed.** `ask skill compile` stamped the current time into `skills/manifest.json`, so the "manifest is up to date" check saw a diff on every run. Compile now keeps the old timestamp when the skills haven't changed.

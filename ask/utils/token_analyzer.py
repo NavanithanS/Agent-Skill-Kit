@@ -88,17 +88,21 @@ def _check_schema_compliance(content: str) -> List[Tuple[str, str]]:
     """
     issues = []
     
-    # Check for required <critical_constraints> block (critical)
-    if "<critical_constraints>" not in content:
-        issues.append(("critical", "Missing <critical_constraints> block"))
+    # Check for a rules section (critical): a <critical_constraints> block
+    # or a plain "## Rules" heading. Either works; state each rule plainly.
+    has_rules = "<critical_constraints>" in content or re.search(
+        r"^##\s+Rules\b", content, re.IGNORECASE | re.MULTILINE
+    )
+    if not has_rules:
+        issues.append(("critical", "Missing rules section - add a <critical_constraints> block or a '## Rules' section"))
     
     # Check for polite/verbose language patterns (critical)
     verbose_patterns = [
         (r"\bplease\b", "Contains 'please' - remove polite language"),
         (r"\bit is important to\b", "Contains 'it is important to' - simplify"),
-        (r"\bwe recommend\b", "Contains 'we recommend' - use ✅ MUST instead"),
-        (r"\byou should\b", "Contains 'you should' - use ✅ MUST instead"),
-        (r"\bconsider using\b", "Contains 'consider using' - be directive"),
+        (r"\bwe recommend\b", "Contains 'we recommend' - state the rule plainly, with its reason"),
+        (r"\byou should\b", "Contains 'you should' - state the rule plainly, with its reason"),
+        (r"\bconsider using\b", "Contains 'consider using' - state the rule plainly, with its reason"),
     ]
     
     for pattern, message in verbose_patterns:

@@ -50,6 +50,18 @@ class TestSchemaCompliance:
         messages = [msg for _, msg in issues]
         assert not any("critical_constraints" in m.lower() for m in messages)
     
+    def test_rules_heading_counts_as_rules_section(self):
+        """A plain '## Rules' section satisfies the rules check."""
+        content = "# Skill\n\n## Rules\n- Stage specific files, so unrelated changes stay out.\n"
+        messages = [msg for _, msg in _check_schema_compliance(content)]
+        assert not any("rules section" in m.lower() for m in messages)
+
+    def test_verbose_messages_do_not_suggest_must(self):
+        """Style messages ask for plain rules, not MUST boosters."""
+        issues = _check_schema_compliance("## Rules\nYou should do X. We recommend Y.")
+        messages = [msg for _, msg in issues]
+        assert messages and not any("MUST" in m for m in messages)
+
     def test_polite_language_please(self):
         """Should flag 'please' in content."""
         content = "<critical_constraints>x</critical_constraints>\nPlease do this."
