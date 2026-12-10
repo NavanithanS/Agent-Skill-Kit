@@ -5,12 +5,12 @@ triggers: ["nextjs page", "server action", "app router", "nextjs component"]
 ---
 
 <critical_constraints>
-❌ NO `useEffect` for initial data fetch → use async Server Components
-❌ NO API routes for simple forms → use Server Actions
-❌ NO manual `<title>` tags → use Metadata API
-❌ NO `next/router` → use `next/navigation`
-✅ MUST detect App vs Pages Router first
-✅ MUST default to Server Components
+- Fetch initial data in async Server Components, not in `useEffect`.
+- Handle simple forms with Server Actions, not API routes.
+- Set titles through the Metadata API, not manual `<title>` tags.
+- Import navigation from `next/navigation`, not `next/router`.
+- Detect App Router versus Pages Router first.
+- Default to Server Components; add `"use client"` only where needed (see component_rules).
 </critical_constraints>
 
 <detection>

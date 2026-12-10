@@ -56,13 +56,11 @@ All skills in `skills/` as of 2026-10-04. Total: **43** registered skills across
 | ask-project-memory | Maintains a Project Brain with architecture decisions |
 | ask-solution-architect | Senior solution architecture guidance |
 
-## tooling/ (10 skills)
+## tooling/ (8 skills)
 
 | Skill | Description |
 |---|---|
 | ask-add-agent | Guide for adding new AI code editor support to ASK |
-| ask-ast-mapper | Read-only subagent for generating AST dependency maps |
-| ask-context-janitor | Aggressive token optimizer and context summarizer |
 | ask-parallel-auditor | Splits repos into chunks and runs parallel audit subagents |
 | ask-pdf-processing | PDF text extraction, form filling, and merging |
 | ask-skill-capture | Meta-skill: saves current session's lessons as a reusable skill |

@@ -1,7 +1,7 @@
 name: ask-impact-sentinel
 version: 1.0.1
 category: coding
-description: Guidelines for impact analysis, breaking change detection, strategic database design, and comprehensive database indexing review.
+description: Impact analysis, breaking-change detection and database indexing review for changes to shared functions or core logic, code with many dependents, database queries or schemas, and releases.
 tags:
   - impact-analysis
   - breaking-changes

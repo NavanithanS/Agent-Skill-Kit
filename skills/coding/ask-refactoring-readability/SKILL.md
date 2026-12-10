@@ -5,12 +5,11 @@ triggers: ["make this readable", "simplify this logic", "refactor for clarity", 
 ---
 
 <critical_constraints>
-❌ NO behavior changes → refactoring only
-❌ NO applying without approval
-❌ NO generic names (data, temp, obj, x)
-✅ MUST show before/after diffs
-✅ MUST explain why each change improves code
-✅ MUST verify tests pass after each change
+- Change structure only, not behavior.
+- Show each change as a before/after diff with its reason. Apply routine renames, extractions and flattening directly; ask first before a change that alters a public API or touches files outside the requested scope.
+- Avoid generic names (data, temp, obj, x).
+- Explain why each change improves the code.
+- Run the tests after each change.
 </critical_constraints>
 
 <techniques>
@@ -52,8 +51,8 @@ function handleOrder(order) {
 </templates>
 
 <heuristics>
-- Function >20 lines → extract smaller functions
+- Function doing more than one job → extract
 - Nesting >3 levels → use guard clauses
 - Same code in 2+ places → extract to shared function
-- Single-letter variables → rename to descriptive
+- Unclear names → rename to say what they hold (loop indexes are fine)
 </heuristics>

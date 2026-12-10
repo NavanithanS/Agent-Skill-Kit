@@ -5,12 +5,11 @@ triggers: ["scaffold fastapi", "pydantic model", "structure python api", "depend
 ---
 
 <critical_constraints>
-❌ NO global DB sessions → use Depends(get_db)
-❌ NO manually instantiating services in routes → use Depends
-❌ NO routes without response_model → prevents data leaks
-✅ MUST use Pydantic V2 (model_config, ConfigDict)
-✅ MUST use AsyncSession with select()
-✅ MUST use alembic for migrations
+- Get DB sessions and services through `Depends` (`Depends(get_db)`), not globals or instances created in the route.
+- Give every route a `response_model`, so fields outside it don't leak.
+- Use Pydantic V2 (`model_config`, `ConfigDict`).
+- Use `AsyncSession` with `select()`.
+- Manage migrations with alembic.
 </critical_constraints>
 
 <structure>

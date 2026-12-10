@@ -23,9 +23,9 @@ Use it for repository-wide scans that split into sizeable, independent chunks (f
 
 <workflow>
 1. **Analyze target**: List the target files and directories.
-2. **Chunking**: Group files into 5-10 file chunks to prevent subagent context blowout.
-3. **Execution**: Generate shell commands to spawn specialized subagents (e.g., `ask-owasp-security-review`) on the distinct chunks.
-4. **Aggregation**: Wait for output JSONs, concatenate, and synthesize the `PARALLEL_AUDIT_REPORT.md`.
+2. **Chunking**: Group files into chunks by module, each big enough to repay a subagent's start-up reading.
+3. **Execution**: Start one read-only subagent per chunk (for example, briefed with `ask-owasp-security-review`), all in one message.
+4. **Aggregation**: Merge their reports into `PARALLEL_AUDIT_REPORT.md`.
 </workflow>
 
 ## Usage
@@ -34,16 +34,15 @@ You invoke this skill when you need a comprehensive scan of a large project.
 
 1. Tell the agent to "Run a parallel audit on the `src/` directory".
 2. The orchestrator chunk the `src/` directory.
-3. The orchestrator spawns background bash/python scripts to kick off identical subagents assigned to different chunks.
-4. The orchestrator waits for the subagents to return their JSON/Markdown findings.
+3. The orchestrator starts one subagent per chunk.
+4. The orchestrator waits for their reports.
 5. The orchestrator merges the results.
 
 ## Examples
 
 ### After (Parallel Orchestration)
-The orchestrator splits the 80 files into 4 chunks, spawns 4 background workers, and merges their 4 JSON reports.
+The orchestrator splits 80 files from four unrelated modules into 4 chunks, starts 4 subagents in one message, and merges their 4 reports.
 
 ## Best Practices
 
 - Make sure subagents being spawned are highly constrained (e.g., `disallowedTools: Write, Edit`) to prevent rogue autonomous destruction.
-- Use `ask-context-janitor` on the aggregated results if the final report is still too massive.

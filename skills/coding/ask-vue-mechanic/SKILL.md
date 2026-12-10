@@ -5,11 +5,11 @@ triggers: ["fix vue reactivity", "debug inertia reload", "form not submitting", 
 ---
 
 <critical_constraints>
-❌ NO `<a href="">` → use `<Link>` to prevent full page reload
-❌ NO destructuring props → loses reactivity, use `toRefs(props)` or `props.name`
-❌ NO forgetting `.value` → `count.value++` not `count++`
-✅ MUST trace upstream to Laravel Controller for missing props
-✅ MUST run `php artisan optimize:clear` after route changes
+- Use `<Link>`, not `<a href>`, for internal navigation; a plain anchor triggers a full page reload.
+- Don't destructure props, because that loses reactivity. Use `props.name` or `toRefs(props)`.
+- Read and write refs through `.value` (`count.value++`).
+- For a missing prop, trace it back to the Laravel controller's `Inertia::render()` call.
+- Run `php artisan optimize:clear` after route changes, so Ziggy sees the new routes.
 </critical_constraints>
 
 <silent_reload_fix>

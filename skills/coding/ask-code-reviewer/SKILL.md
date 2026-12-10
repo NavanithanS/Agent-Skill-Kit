@@ -35,7 +35,6 @@ description: >
    - Include Location, Problem, Suggested Fix.
 4. **<validation_gate>**:
    - Check tone. Ensure critical issues have fixes.
-   - Run validation script.
    </validation_gate>
 5. **Final Output**: Present Markdown report.
 </process>

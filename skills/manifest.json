@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generated": "2026-12-09T15:13:53.865114",
+  "generated": "2026-12-10T23:04:11.753319",
   "skills": [
     {
       "name": "ask-add-agent",
@@ -41,20 +41,6 @@
         "choosing technology"
       ],
       "path": "planning/ask-adr-logger"
-    },
-    {
-      "name": "ask-ast-mapper",
-      "description": "Read-only subagent designed to generate lightweight AST (Abstract Syntax Tree) dependency maps.",
-      "category": "tooling",
-      "agents": [
-        "codex",
-        "gemini",
-        "claude",
-        "antigravity"
-      ],
-      "version": "1.0.0",
-      "triggers": [],
-      "path": "tooling/ask-ast-mapper"
     },
     {
       "name": "ask-brainstorm",
@@ -188,24 +174,6 @@
         "why is codebase fragile"
       ],
       "path": "coding/ask-conceptual-integrity-sentinel"
-    },
-    {
-      "name": "ask-context-janitor",
-      "description": "Aggressive token optimizer and context summarizer for AI orchestrators",
-      "category": "tooling",
-      "agents": [
-        "codex",
-        "gemini",
-        "claude",
-        "antigravity"
-      ],
-      "version": "1.0.0",
-      "triggers": [
-        "summarize log",
-        "optimize context",
-        "reduce this output"
-      ],
-      "path": "tooling/ask-context-janitor"
     },
     {
       "name": "ask-db-migration-assistant",
@@ -374,7 +342,7 @@
     },
     {
       "name": "ask-impact-sentinel",
-      "description": "Guidelines for impact analysis, breaking change detection, strategic database design, and comprehensive database indexing review.",
+      "description": "Impact analysis, breaking-change detection and database indexing review for changes to shared functions or core logic, code with many dependents, database queries or schemas, and releases.",
       "category": "coding",
       "agents": [
         "codex",
@@ -383,7 +351,12 @@
         "antigravity"
       ],
       "version": "1.0.1",
-      "triggers": [],
+      "triggers": [
+        "impact analysis",
+        "breaking change check",
+        "index review",
+        "pre-release check"
+      ],
       "path": "coding/ask-impact-sentinel"
     },
     {

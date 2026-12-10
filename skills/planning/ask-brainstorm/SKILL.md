@@ -5,10 +5,10 @@ triggers: ["brainstorm this", "have an idea", "figure out requirements", "explor
 ---
 
 <critical_constraints>
-❌ NO implementation before brainstorming
-✅ MUST clarify user intent and success criteria
-✅ MUST get explicit confirmation before proceeding
-✅ MUST explore multiple approaches with pros/cons
+- Don't write implementation code until the user approves a direction.
+- Find out what the user is trying to achieve and how they'll judge success.
+- When more than one approach is viable, compare them with pros and cons.
+- Summarize the direction and get explicit approval before implementing.
 </critical_constraints>
 
 <process>

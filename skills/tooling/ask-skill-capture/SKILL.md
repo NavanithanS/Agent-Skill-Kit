@@ -5,10 +5,9 @@ triggers: ["capture as skill", "save this workflow", "create skill from this", "
 ---
 
 <critical_constraints>
-❌ NO saving without user verification
-✅ MUST analyze last 10-20 turns for lessons
-✅ MUST use standard SKILL.md format with frontmatter
-✅ MUST present draft for user approval before saving
+- Show the user the draft, and save it only after they approve it.
+- Draw the lessons from the recent conversation (roughly the last 10-20 turns).
+- Use the standard SKILL.md format with frontmatter (template below).
 </critical_constraints>
 
 <workflow>
@@ -18,15 +17,14 @@ triggers: ["capture as skill", "save this workflow", "create skill from this", "
    - Tools: specific libraries used
 2. **Draft**: Generate SKILL.md with constraints/workflow
 3. **Verify**: Ask user to confirm versions/commands
-4. **Save**: Write to `.agent/skills/<name>/SKILL.md`
+4. **Save**: Write to `~/.agents/skills/<name>/SKILL.md` and link it from `~/.claude/skills/<name>/SKILL.md`, as the other skills are; for a project-only skill, use the project's `.agents/skills/` and `.claude/skills/` instead.
 </workflow>
 
 <template>
 ```markdown
 ---
 name: <skill-name>
-description: <One sentence summary>
-triggers: ["phrase1", "phrase2"]
+description: "<What it does, in one sentence>. Use for: <phrase1>, <phrase2>."
 ---
 
 <critical_constraints>

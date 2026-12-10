@@ -5,11 +5,11 @@ triggers: ["optimize dockerfile", "debug container", "multi-stage build", "secur
 ---
 
 <critical_constraints>
-❌ NO running as root → use `USER node` or create user
-❌ NO unpinned base images → pin an exact tag of a supported release, e.g. `node:24-alpine3.22`, so builds are reproducible
-❌ NO hardcoded secrets → use .env files
-✅ MUST use multi-stage builds for compiled/Node.js apps
-✅ MUST use .dockerignore (exclude node_modules, .git)
+- Don't run containers as root: use `USER node` or create a user.
+- Pin base images to an exact tag of a supported release, e.g. `node:24-alpine3.22`, so builds are reproducible.
+- Keep secrets out of images: pass them through .env files or the runtime.
+- Use multi-stage builds for compiled and Node.js apps, so build tools stay out of the final image.
+- Add a .dockerignore that excludes node_modules and .git.
 </critical_constraints>
 
 <multi_stage_template>
@@ -26,8 +26,8 @@ RUN npm run build
 FROM node:24-alpine3.22
 WORKDIR /app
 COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/package.json ./
-RUN npm install --production
+COPY --from=builder /app/package*.json ./
+RUN npm ci --omit=dev
 USER node
 CMD ["npm", "start"]
 ```

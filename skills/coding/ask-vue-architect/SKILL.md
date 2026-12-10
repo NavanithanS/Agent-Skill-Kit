@@ -5,11 +5,11 @@ triggers: ["create vue component", "scaffold vue page", "vue best practices", "c
 ---
 
 <critical_constraints>
-❌ NO `<a href="">` → causes full reload, use `<Link>`
-❌ NO axios.post for forms → use `useForm` from Inertia
-❌ NO hardcoded URLs → use `route()` helper (Ziggy)
-✅ MUST use `<script setup lang="ts">`
-✅ MUST detect stack flavor before scaffolding
+- Use `<Link>`, not `<a href>`, for internal navigation; a plain anchor reloads the page.
+- Submit forms with Inertia's `useForm`, not `axios.post`.
+- Build URLs with Ziggy's `route()` helper, not hardcoded paths.
+- Write components with `<script setup lang="ts">`.
+- Detect the stack flavor (see detection) before scaffolding.
 </critical_constraints>
 
 <detection>

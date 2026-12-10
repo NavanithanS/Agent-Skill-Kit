@@ -1,11 +1,11 @@
 ---
-title: "Skill library — 43 agent skills for Claude Code, Codex, Gemini CLI and Cursor"
-description: "Browse all 43 Agent Skill Kit skills across coding, planning, tooling. Each installs to Claude Code, Codex, Gemini CLI, Cursor or Antigravity with one command."
+title: "Skill library — 41 agent skills for Claude Code, Codex, Gemini CLI and Cursor"
+description: "Browse all 41 Agent Skill Kit skills across coding, planning, tooling. Each installs to Claude Code, Codex, Gemini CLI, Cursor or Antigravity with one command."
 ---
 
 # Skill library
 
-All 43 skills in [Agent Skill Kit](https://navanithans.github.io/Agent-Skill-Kit/), across 3 categories. Every skill installs to any of 5 agents with a single command:
+All 41 skills in [Agent Skill Kit](https://navanithans.github.io/Agent-Skill-Kit/), across 3 categories. Every skill installs to any of 5 agents with a single command:
 
 ```bash
 ask copy claude --skill <skill-name>
@@ -113,7 +113,7 @@ ask copy claude --skill ask-flutter-mechanic
 
 ### [ask-impact-sentinel](coding/ask-impact-sentinel/)
 
-Guidelines for impact analysis, breaking change detection, strategic database design, and comprehensive database indexing review.
+Impact analysis, breaking-change detection and database indexing review for changes to shared functions or core logic, code with many dependents, database queries or schemas, and releases.
 
 ```bash
 ask copy claude --skill ask-impact-sentinel
@@ -281,7 +281,7 @@ Runs structured ideation and architecture sessions (SCAMPER, Six Thinking Hats, 
 ask copy claude --skill ask-solution-architect
 ```
 
-## Tooling (10)
+## Tooling (8)
 
 ### [ask-add-agent](tooling/ask-add-agent/)
 
@@ -289,22 +289,6 @@ How to add support for new AI code editors to Agent Skill Kit
 
 ```bash
 ask copy claude --skill ask-add-agent
-```
-
-### [ask-ast-mapper](tooling/ask-ast-mapper/)
-
-Read-only subagent designed to generate lightweight AST (Abstract Syntax Tree) dependency maps.
-
-```bash
-ask copy claude --skill ask-ast-mapper
-```
-
-### [ask-context-janitor](tooling/ask-context-janitor/)
-
-Aggressive token optimizer and context summarizer for AI orchestrators
-
-```bash
-ask copy claude --skill ask-context-janitor
 ```
 
 ### [ask-parallel-auditor](tooling/ask-parallel-auditor/)

@@ -6,12 +6,12 @@ triggers: ["scaffold laravel controller", "create model migration", "structure l
 
 <critical_constraints>
 - If the project's own instructions (AGENTS.md, CLAUDE.md, docs) set response, model or controller conventions, follow them over the defaults below.
-❌ NO `request()->all()` → use FormRequest validation
-❌ NO fat controllers (>10 lines) → extract to Service/Action
-❌ NO `-m` flag for Mongo → schema-less, migrations only for indexes
-✅ MUST detect DB driver from composer.json first
-✅ MUST return `new <Name>Resource($model)` always
-✅ MUST generate test: `make:test <Name>Test`
+- Validate input with a FormRequest, not `request()->all()`.
+- Keep controllers thin: move logic beyond a few lines into a Service or Action.
+- For MongoDB, skip the `-m` flag: collections are schema-less, so migrations only create indexes.
+- Detect the DB driver from composer.json before generating anything.
+- Return `new <Name>Resource($model)` from API controllers.
+- Generate a test with `make:test <Name>Test`.
 </critical_constraints>
 
 <detection>
@@ -36,7 +36,7 @@ class Example extends Model {
 </model_blueprint>
 
 <migration_strategy>
-- SQL: ALWAYS generate migration with `$table->softDeletes()`
+- SQL: generate the migration with `$table->softDeletes()`
 - Mongo: Skip table migration, create index migration only
 - Always index: slug, email, foreign keys
 </migration_strategy>

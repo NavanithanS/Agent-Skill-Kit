@@ -278,3 +278,14 @@ Open: `PUBLISHING.md` says to tag `vX.Y.Z`, but existing tags have no `v` (`0.10
 ## [2026-12-09] fix | Skill Lint CI: manifest check could never pass
 - `ask skill compile` wrote the current time into `generated`, and CI fails on any `skills/manifest.json` diff after compiling, so the "Check skill token limits" job failed on every run (master too). Compile now keeps the old `generated` value when nothing else in the manifest changed. Test: `tests/test_cli.py::test_skill_compile_keeps_timestamp_when_unchanged`.
 - Also recompiled the manifest for this PR's description and trigger changes.
+
+## [2026-12-10] sync | Skill bodies synced from installed copies; ast-mapper and context-janitor removed
+- 26 SKILL.md bodies copied back from the installed copies (~/.agents/skills), keeping each skill's frontmatter, so `ask copy` no longer reverts their cleanups.
+- Prompt-audit fixes: refactoring-readability (routine refactors no longer wait for approval), smart-booking-test (normal-case imperatives), impact-sentinel (trigger text moved into description and triggers).
+- Removed ask-ast-mapper and ask-context-janitor; they are now kept as local subagents. parallel-auditor no longer points to context-janitor. Manifest, skill index, README table and site regenerated (41 skills).
+
+## [2026-12-10] update | Linter stops suggesting MUST boosters
+- `ask/utils/token_analyzer.py`: the "we recommend", "you should" and "consider using" messages now say "state the rule plainly, with its reason". They used to say "use ✅ MUST instead", which pushed new skills back to the wording removed in PR #3.
+- The rules check passes with a `<critical_constraints>` block or a `## Rules` heading. Message: "Missing rules section".
+- README SKILL.md format example uses plain rules. Two new tests in `tests/test_token_analyzer.py`.
+- Tests 65 passed. `ask skill lint` 41/41.

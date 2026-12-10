@@ -19,7 +19,7 @@ triggers: ["find dead code", "abstraction bloat", "audit for complexity", "why i
 </failure_modes>
 
 <workflow>
-1. Reconnaissance: detect_dead_paths, verify_complexity_bloat, map data flow
+1. Reconnaissance: find dead paths, run `scripts/bloat_scanner.js` (read its header for usage) for size-versus-structure outliers, and map the data flow
 2. Interrogation: apply Simplicity Filter to every suggestion
 3. Report: generate SENTINEL_REPORT.md
 </workflow>
