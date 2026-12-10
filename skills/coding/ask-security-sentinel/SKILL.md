@@ -14,7 +14,7 @@ triggers: ["scan for secrets", "sql injection check", "security check", "verify 
 - `sk_live_...` (Stripe)
 - `ghp_...` (GitHub)
 - `ey...` (JWT tokens)
-→ If found: HALT, warn user, move to .env
+→ If found: stop and warn the user. Move the secret to .env only if they ask.
 </secret_patterns>
 
 <vulnerability_checks>

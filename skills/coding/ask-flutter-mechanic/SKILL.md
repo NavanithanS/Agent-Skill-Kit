@@ -5,10 +5,11 @@ triggers: ["clean flutter build", "fix ios build", "resolve dependencies", "prep
 ---
 
 <critical_constraints>
-❌ NO global `flutter` → always `fvm flutter`
-❌ NO skipping build_runner after model changes
-✅ MUST check `.fvmrc` version matches `fvm flutter --version`
-✅ MUST run `bundle exec pod install` not raw `pod install`
+- These are one app's conventions (FVM, the `ship-*.sh` release scripts). In another Flutter project, follow that project's own setup.
+- Run Flutter through FVM (`fvm flutter`), not the global `flutter`.
+- Run build_runner after model changes.
+- Check that `.fvmrc` matches `fvm flutter --version`.
+- Use `bundle exec pod install`, not a bare `pod install`, so CocoaPods runs at the project's pinned version.
 </critical_constraints>
 
 <health_check>

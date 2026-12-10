@@ -5,12 +5,11 @@ triggers: ["extract text from pdf", "fill pdf form", "merge pdfs", "read pdf"]
 ---
 
 <critical_constraints>
-❌ NO arbitrary file writes → use provided scripts only
-❌ NO loading huge PDFs into memory → process in chunks
-❌ NO overwriting originals → backup first
-✅ MUST use context managers (`with` statements)
-✅ MUST validate PDFs before processing
-✅ MUST handle encrypted PDFs with password
+- Prefer the scripts in `scripts/` (`extract_text.py`, `fill_form.py`, `merge_pdfs.py`, `validate.py`).
+- Write results to new files; back up an original before anything could overwrite it.
+- Process large PDFs page by page rather than loading them whole.
+- Open files with context managers (`with` statements).
+- Validate a PDF before processing it, and open encrypted ones with their password.
 </critical_constraints>
 
 <dependencies>

@@ -11,10 +11,10 @@ inputs:
 # OWASP Security Review Protocol
 
 ## <critical_constraints>
-1. ❌ **NO** execution/dynamic analysis.
+1. Static analysis only: don't run the code.
 2. Back each finding with evidence (file and line) and a confidence; list unconfirmed findings separately rather than dropping them.
-3. ✅ **MUST** map to [OWASP Top 10](https://owasp.org/Top10/).
-4. ✅ **MUST** provide `Severity`, `Location`, `Remediation`.
+3. Map each finding to an [OWASP Top 10](https://owasp.org/Top10/) category.
+4. Give each finding a `Severity`, `Location` and `Remediation`.
 </critical_constraints>
 
 ## <process>

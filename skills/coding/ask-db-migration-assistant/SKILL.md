@@ -5,11 +5,9 @@ triggers: ["add column", "database migration", "create table", "safe rollback"]
 ---
 
 <critical_constraints>
-❌ NO running migration without user confirmation
-❌ NO migration without rollback script
-✅ MUST create both up and down scripts
-✅ MUST use timestamp/sequence naming
-✅ MUST present both scripts for review before execution
+- Don't run a migration until the user has reviewed it and said to run it.
+- Write a rollback for every migration, and present both for review before running anything.
+- Name migrations by timestamp or sequence, as the project's tool does (see naming).
 </critical_constraints>
 
 <workflow>
@@ -20,8 +18,8 @@ triggers: ["add column", "database migration", "create table", "safe rollback"]
 </workflow>
 
 <naming>
-- Migration: `migrations/20260118_add_users_table.sql`
-- Rollback: `migrations/20260118_add_users_table_rollback.sql`
+- Use the project's migration tool and its naming (Laravel: `php artisan make:migration`, with the rollback in `down()`; MongoDB collections: index migrations only).
+- Without a migration tool: `migrations/20260118_add_users_table.sql` and `migrations/20260118_add_users_table_rollback.sql`.
 </naming>
 
 <example>

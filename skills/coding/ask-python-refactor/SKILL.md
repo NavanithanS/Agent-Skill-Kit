@@ -5,11 +5,11 @@ triggers: ["refactor python", "improve python code", "make pythonic", "remove co
 ---
 
 <critical_constraints>
-❌ NO refactoring without tests first
-❌ NO single-letter variables (n, x) → use descriptive names
-❌ NO functions >20 lines → extract smaller functions
-✅ MUST run tests after every change
-✅ Keep each change small enough to commit or revert on its own; commit only when the user asks
+- Make sure tests cover the code before you refactor it.
+- Name variables for what they hold (`user_count`, not `n`); loop indexes and conventional math names are fine.
+- Extract a function when it does more than one job, not to reach a line count.
+- Run the tests after every change.
+- Keep each change small enough to commit or revert on its own; commit only when the user asks
 </critical_constraints>
 
 <naming>

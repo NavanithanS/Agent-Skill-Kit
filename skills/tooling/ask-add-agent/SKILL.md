@@ -5,12 +5,9 @@ triggers: ["add agent support", "create adapter", "register new tool", "extend s
 ---
 
 <critical_constraints>
-❌ NO adapters without BaseAdapter inheritance
-❌ NO skipping filesystem.py registration
-❌ NO skipping copy.py registration
-✅ MUST create agents/<name>/adapter.py
-✅ MUST update SUPPORTED_AGENTS and AGENT_SCOPES
-✅ MUST test with `ask copy <agent> --skill bug-finder`
+- Create the adapter at `agents/<name>/adapter.py`, inheriting from `BaseAdapter`.
+- Register it in both `filesystem.py` and `copy.py` (`SUPPORTED_AGENTS` and `AGENT_SCOPES`).
+- Test it with `ask copy <agent> --skill bug-finder`.
 </critical_constraints>
 
 <workflow>

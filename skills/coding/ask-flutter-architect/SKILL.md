@@ -5,12 +5,13 @@ triggers: ["flutter screen", "create flutter service", "architect flutter app", 
 ---
 
 <critical_constraints>
-❌ NO global `flutter` command → use `fvm flutter`
-❌ NO Riverpod/Bloc → project uses Streams+Provider
-❌ NO Feature-First folders → use Layer-First
-✅ MUST verify FVM version matches `.fvmrc`
-✅ MUST run `fvm flutter pub run build_runner build` after model changes
-✅ MUST use extensions from `lib/components/Utils.dart`
+- These are one app's conventions (Streams + Provider, layer-first folders, `lib/components/Utils.dart`). In another Flutter project, follow that project's own patterns.
+- Run Flutter through FVM (`fvm flutter`), not the global `flutter`.
+- Use Streams + Provider for state, not Riverpod or Bloc.
+- Organize folders by layer, not by feature.
+- Check that the FVM version matches `.fvmrc`.
+- Run `fvm flutter pub run build_runner build` after model changes.
+- Use the extensions in `lib/components/Utils.dart`.
 </critical_constraints>
 
 <fvm_protocol>

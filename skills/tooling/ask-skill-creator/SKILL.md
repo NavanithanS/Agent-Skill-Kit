@@ -20,7 +20,7 @@ inputs:
 2. **Anti-flake**: Wait on a condition (element or state), not `sleep()`, because fixed sleeps flake.
 3. **Linting**: Keep SKILL.md within the 1000-token lint limit by leaving out what the model already knows, not by dropping the reasons behind rules. Run `ask skill lint`.
 4. **Persona**: Define a persona in `config/identity.json` only when the skill needs a specific role.
-5. **The Structure Rule**: MUST generate the full tree:
+5. **The Structure Rule**: Generate the full tree:
    - `SKILL.md`: The Brain.
    - `scripts/`: The Hands (Logic).
    - `config/`: The Memory (Data).

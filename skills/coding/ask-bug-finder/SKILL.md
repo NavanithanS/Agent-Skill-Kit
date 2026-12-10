@@ -35,33 +35,8 @@ triggers: ["help find this bug", "debug this error", "why is this failing", "sys
    - Add test case.
 </process>
 
-<techniques>
-- **Binary Search**: git bisect to find breaking commit
-- **Rubber Duck**: explain problem aloud, bug reveals itself
-- **Divide & Conquer**: midpoint check, narrow scope
-- **Print Debug**: `[DEBUG] func_name: var={var}` (not just "here")
-</techniques>
-
-<common_patterns>
-- Off-by-one: `range(len(x)-1)` → should be `range(len(x))`
-- Null reference: `user.name` without checking `user is None`
-- Race condition: check-then-act pattern
-- State mutation: `items.sort()` modifies original
-</common_patterns>
-
-<tools>
-| Tool | Use |
-|------|-----|
-| Debugger (pdb) | step through, inspect |
-| Logger | track execution flow |
-| Profiler | performance issues |
-| git bisect | find breaking commit |
-</tools>
-
 <when_stuck>
-1. Take a break
-2. Explain to someone (rubber duck)
-3. Check the obvious (is server running?)
-4. Search for similar issues
-5. Create minimal reproduction
+- Check the obvious first: is the server or service running, and are you on the right branch and environment?
+- Build a minimal reproduction.
+- Search the codebase and issue tracker for similar errors.
 </when_stuck>

@@ -47,12 +47,6 @@ AC: [Testable items]
 - [ ] QA: Integration, E2E, Rollback
 </glue_checklist>
 
-<orchestration_modes>
-- advisory: warn only
-- blocking: refuse
-- adaptive: escalate on repeat
-</orchestration_modes>
-
 <context_bundle>
 Update the epic context file:
 - Phase, Status (Done/Todo)

@@ -5,12 +5,11 @@ triggers: ["write in STE", "simplified technical english", "plain english", "too
 ---
 
 <critical_constraints>
-❌ NO procedural sentence over 20 words
-❌ NO descriptive sentence over 25 words
-❌ NO paragraph over 6 sentences or with more than one topic
-❌ NO noun cluster over 3 words ("connection pool timeout setting" → "the pool timeout")
-✅ MUST give one instruction per sentence (unless the actions are simultaneous)
-✅ MUST use the same word for the same thing every time
+- Keep procedural sentences to 20 words or fewer, and descriptive sentences to 25 or fewer.
+- Keep each paragraph to one topic and 6 sentences or fewer.
+- Keep noun clusters to 3 words or fewer ("connection pool timeout setting" → "the pool timeout").
+- Give one instruction per sentence, unless the actions are simultaneous.
+- Use the same word for the same thing every time.
 </critical_constraints>
 
 <verbs>

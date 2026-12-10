@@ -5,13 +5,12 @@ triggers: ["fix n+1 query", "debug laravel queue", "check log files", "restore s
 ---
 
 <critical_constraints>
-❌ NO `migrate:fresh` on prod/staging → destroys DB
-❌ NO `db:seed` on prod → overwrites data
-❌ NO `Model::truncate()` on prod without backup
-❌ NO `migrate:reset` on prod
-✅ MUST run `php artisan env` before dangerous commands
-✅ MUST use `migrate --pretend` when unsure
-✅ MUST restart queue after code deployment
+- Never run `migrate:fresh` on production or staging, or `migrate:reset` on production; they destroy the database.
+- Never run `db:seed` on production; it overwrites data.
+- Never run `Model::truncate()` on production without a backup.
+- Run `php artisan env` before any dangerous command, to confirm the environment.
+- Use `migrate --pretend` when unsure what a migration will do.
+- Restart the queue after a code deployment, so workers load the new code.
 </critical_constraints>
 
 <safety_commands>

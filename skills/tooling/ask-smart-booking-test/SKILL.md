@@ -37,16 +37,15 @@ inputs:
      - *Search*: "booking", "checkout", "reserve", "cart".
      - *Extract*: The concrete URL path (e.g., `/tours/book/{id}`).
   2. **Inspect Models**: Check `app/Models/` or `src/types/` for validation rules.
-     - *If* `Flight` has `requires_passport`, *Then* PREPARE passport data.
-     - *If* `Tour` has `waiver_required`, *Then* EXPECT a signature pad.
+     - If `Flight` has `requires_passport`, prepare passport data.
+     - If `Tour` has `waiver_required`, expect a signature pad.
   3. **Review Existing Tests**: Peek at `tests/Feature` or `cypress/e2e`.
      - *Learn*: What is the "Happy Path"? Are there specific query params needed?
 
 ### 2. Strategy Synthesis
 - **Target Definition**:
-  - IF `target_url` is provided: USE it.
-  - IF NOT: CONSTRUCT it from the Route Scan (e.g., `localhost:8000/tours/1`).
-- **Data Prep**: Load `config/identity.json`. MERGE with specific constraints found in CodeScan (e.g., "Add Passport Number" if model requires it).
+  - Use `target_url` if it is provided; otherwise build it from the route scan (e.g., `localhost:8000/tours/1`).
+- **Data Prep**: Load `config/identity.json` and merge in the constraints found in CodeScan (e.g., "Add Passport Number" if model requires it).
 
 ### 3. Execution (Browser Phase)
 - **Navigate**: Go to the Target URL.
@@ -56,8 +55,8 @@ inputs:
   - **Tour**: "Guide", Cal. -> 1 Adult. Sign Waiver.
 - **Smart Navigation (T+30)**:
   - Locate Calendar.
-  - CLICK "Next" (`>`) until T+30 month matches.
-  - SELECT day.
+  - Click "Next" (`>`) until the T+30 month shows.
+  - Select the day.
 
 ### 4. Payment & Validation
 - **Gateway Detection (Code + UI)**:
@@ -71,8 +70,8 @@ inputs:
 
 ## <heuristics>
 ### Code-Guided Recovery
-- **404 Not Found**: IF Url fails, RECHECK `routes/` for prefix (e.g., `/api/v1` vs `/v1`).
-- **Validation Error**: IF form rejects input, GREP the error message in the codebase to find the specific regex validation rule (e.g., `Regex('/^\d{10}$/')`) and ADAPT input.
+- **404 Not Found**: If the URL fails, recheck `routes/` for a prefix (e.g., `/api/v1` vs `/v1`).
+- **Validation Error**: If the form rejects input, grep the error message in the codebase to find the validation rule (e.g., `Regex('/^\d{10}$/')`) and adapt the input.
 
 ### Modal Warfare
 - **Z-Index Overlays**: Close popups ("Sign up", "Cookies").

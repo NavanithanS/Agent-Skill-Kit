@@ -21,9 +21,9 @@ inputs:
 
 ### 2. Framework Routing
 - Assess `problem_statement`.
-- **Modify/Refactor Existing Architecture**: MUST read `assets/scamper_protocol.md`.
-- **Assess Risks/Strategy**: MUST read `assets/six_hats_protocol.md`.
-- **Product Design/Ground-up**: MUST read `assets/design_thinking_protocol.md`.
+- **Modify/Refactor Existing Architecture**: read `assets/scamper_protocol.md`.
+- **Assess Risks/Strategy**: read `assets/six_hats_protocol.md`.
+- **Product Design/Ground-up**: read `assets/design_thinking_protocol.md`.
 
 ### 3. Execute
 - Ingest the assigned protocol.

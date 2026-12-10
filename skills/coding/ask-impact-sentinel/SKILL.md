@@ -1,11 +1,10 @@
 ---
 name: ask-impact-sentinel
-description: Guidelines for impact analysis, breaking change detection, strategic database design, and comprehensive database indexing review.
+description: Impact analysis, breaking-change detection and database indexing review for changes to shared functions or core logic, code with many dependents, database queries or schemas, and releases.
+triggers: ["impact analysis", "breaking change check", "index review", "pre-release check"]
 ---
 
 # Impact Sentinel
-
-Use when you change shared functions or core logic, refactor code with many dependents, design or change database queries and schemas, or prepare a release.
 
 <critical_constraints>
 - Before you change a shared function, find its callers and confirm the change does not break them.
