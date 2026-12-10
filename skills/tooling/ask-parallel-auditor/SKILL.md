@@ -46,4 +46,3 @@ The orchestrator splits 80 files from four unrelated modules into 4 chunks, star
 ## Best Practices
 
 - Make sure subagents being spawned are highly constrained (e.g., `disallowedTools: Write, Edit`) to prevent rogue autonomous destruction.
-- Use `ask-context-janitor` on the aggregated results if the final report is still too massive.

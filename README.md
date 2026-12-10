@@ -65,7 +65,7 @@ All skills, with a link to each one's reference page. Full index: **[browse the 
 | [`ask-fastapi-architect`](skills/coding/ask-fastapi-architect/) | coding | Expert scaffolding for FastAPI projects. Enforces Pydantic V2, Async Database patterns, and Dependency Injection. |
 | [`ask-flutter-architect`](skills/coding/ask-flutter-architect/) | coding | Senior Flutter skill using FVM. Enforces project-specific standards: Provider, Layer-First Architecture, Stream-based Services, and strict coding conventions. |
 | [`ask-flutter-mechanic`](skills/coding/ask-flutter-mechanic/) | coding | Maintenance skill for Flutter projects using FVM. Handles clean builds, iOS/Android specific fixes, asset generation, and release protocols. |
-| [`ask-impact-sentinel`](skills/coding/ask-impact-sentinel/) | coding | Guidelines for impact analysis, breaking change detection, strategic database design, and comprehensive database indexing review. |
+| [`ask-impact-sentinel`](skills/coding/ask-impact-sentinel/) | coding | Impact analysis, breaking-change detection and database indexing review for changes to shared functions or core logic, code with many dependents, database queries or schemas, and releases. |
 | [`ask-laravel-architect`](skills/coding/ask-laravel-architect/) | coding | Laravel scaffolding for SQL or MongoDB (official or Jenssegers driver), SoftDeletes, and API standards. Use when scaffolding Laravel controllers, models or migrations, or asking about Eloquent practices. |
 | [`ask-laravel-mechanic`](skills/coding/ask-laravel-mechanic/) | coding | Senior maintenance skill. Enforces "Zero Data Loss" policies and handles Mongo/SQL debugging. |
 | [`ask-nextjs-architect`](skills/coding/ask-nextjs-architect/) | coding | Expert scaffolding for Next.js 14+ (App Router). Enforces Server Components, Server Actions, and SEO best practices. |
@@ -87,8 +87,6 @@ All skills, with a link to each one's reference page. Full index: **[browse the 
 | [`ask-project-memory`](skills/planning/ask-project-memory/) | planning | Maintains a 'Project Brain' by recording architectural decisions and tech stack choices in a memory file. |
 | [`ask-solution-architect`](skills/planning/ask-solution-architect/) | planning | Runs structured ideation and architecture sessions (SCAMPER, Six Thinking Hats, Design Thinking) and compares options in tables. Not for code generation. |
 | [`ask-add-agent`](skills/tooling/ask-add-agent/) | tooling | How to add support for new AI code editors to Agent Skill Kit |
-| [`ask-ast-mapper`](skills/tooling/ask-ast-mapper/) | tooling | Read-only subagent designed to generate lightweight AST (Abstract Syntax Tree) dependency maps. |
-| [`ask-context-janitor`](skills/tooling/ask-context-janitor/) | tooling | Aggressive token optimizer and context summarizer for AI orchestrators |
 | [`ask-parallel-auditor`](skills/tooling/ask-parallel-auditor/) | tooling | Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a general repo audit, use improve. |
 | [`ask-pdf-processing`](skills/tooling/ask-pdf-processing/) | tooling | PDF text extraction, form filling, and merging using pypdf and pdfplumber |
 | [`ask-skill-capture`](skills/tooling/ask-skill-capture/) | tooling | Meta-skill. Analyzes the current session's lessons and saves them as a permanent reusable skill. |
@@ -406,36 +404,6 @@ ask copy antigravity --skill ask-wiki-init
 - Bootstrapping a `wiki/` directory to track project decisions.
 - Establishing an agent-managed knowledge base.
 - Defining LLM schema rules and source of truth protocols.
-
----
-
-#### 🧹 ask-context-janitor
-**Description**: Aggressive token optimizer and context summarizer for reducing large text files, logs, or agent outputs.
-
-**How to Use**:
-```bash
-ask copy antigravity --skill ask-context-janitor
-```
-
-**Use Cases**:
-- Summarizing massive `.log` files from build errors.
-- Digesting large `ARCHITECTURAL_AUDIT.md` files or `git diff` outputs.
-- Acting as a data-reducer for multi-agent workflows.
-
----
-
-#### �️ ask-ast-mapper
-**Description**: Read-only subagent for generating lightweight AST dependency maps and structural overviews of directories.
-
-**How to Use**:
-```bash
-ask copy antigravity --skill ask-ast-mapper
-```
-
-**Use Cases**:
-- Quickly mapping dependencies of a directory without reading every file.
-- Generating a lightweight JSON structure of imports and class methods.
-- Acting as a reconnaissance subagent for heavier architectural agents.
 
 ---
 
