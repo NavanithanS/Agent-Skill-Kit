@@ -8,7 +8,7 @@ sources: 5
 
 # Agent Skill Kit (ASK)
 
-**ASK** is a CLI tool (`ask`) that acts as a package manager for AI agent skills. It manages a central library of reusable skill definitions and deploys them to multiple AI agents in their native formats. Current version: **v0.10.1**.
+**ASK** is a CLI tool (`ask`) that acts as a package manager for AI agent skills. It manages a central library of reusable skill definitions and deploys them to multiple AI agents in their native formats. Current version: **v0.10.2**.
 
 ## Core Metaphor
 
@@ -85,13 +85,13 @@ ask copy <skill> [--agent <name>]
 
 See [adapter-pattern.md](concepts/adapter-pattern.md) for details.
 
-## Skill Count (as of 2026-10-04)
+## Skill Count (as of 2026-12-21)
 
 | Category | Count |
 |---|---|
 | coding | 27 |
 | planning | 6 |
-| tooling | 10 |
-| **Total** | **43** |
+| tooling | 8 |
+| **Total** | **41** |
 
 See [skills-catalog.md](skills-catalog.md) for the full list.

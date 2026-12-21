@@ -1,5 +1,5 @@
 name: ask-conceptual-integrity-sentinel
-version: 1.0.0
+version: 1.0.1
 category: coding
 description: Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For an architecture health score, use ask-system-architect-prime; for a security audit, use ask-owasp-security-review.
 tags:

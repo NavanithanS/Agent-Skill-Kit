@@ -1,5 +1,5 @@
 name: ask-adr-logger
-version: 1.0.0
+version: 1.0.1
 description: Automatically records Architectural Decision Records (ADRs) when a significant technical decision is made.
 category: planning
 agents:

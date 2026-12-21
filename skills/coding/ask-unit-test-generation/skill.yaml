@@ -1,5 +1,5 @@
 name: ask-unit-test-generation
-version: 1.0.0
+version: 1.0.1
 category: coding
 description: Automates creation of comprehensive unit tests for functions or classes, emphasizing coverage of edge cases and assertions.
 tags:

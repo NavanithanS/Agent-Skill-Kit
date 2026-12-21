@@ -1,5 +1,5 @@
 name: ask-component-scaffolder
-version: 1.0.0
+version: 1.0.1
 description: Standardizes UI component creation by generating a consistent folder structure and files.
 category: coding
 agents:

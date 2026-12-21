@@ -4,7 +4,7 @@ Content catalog for the Agent Skill Kit wiki. Updated on every page addition or 
 
 ## Overview
 
-- [overview.md](overview.md) — **High-level project orientation**. Provides a comprehensive introduction to ASK (v0.10.1), including its core "package manager" metaphor, the 6 supported AI agent targets (Claude, Gemini, Cursor, Codex, Antigravity, Universal), all 15 CLI commands and their purposes, the core data flow, the safe copy protocol, and a summary of the 43 currently available skills.
+- [overview.md](overview.md) — **High-level project orientation**. Provides a comprehensive introduction to ASK (v0.10.2), including its core "package manager" metaphor, the 6 supported AI agent targets (Claude, Gemini, Cursor, Codex, Antigravity, Universal), all 15 CLI commands and their purposes, the core data flow, the safe copy protocol, and a summary of the 41 currently available skills.
 
 ## Concepts
 
@@ -22,7 +22,7 @@ Content catalog for the Agent Skill Kit wiki. Updated on every page addition or 
 
 ## Reference
 
-- [skills-catalog.md](skills-catalog.md) — **Full Skills Directory**. A complete list of all 43 skills currently shipped with ASK, organized by category: `coding/` (27), `planning/` (6), and `tooling/` (10), along with descriptions for each.
+- [skills-catalog.md](skills-catalog.md) — **Full Skills Directory**. A complete list of all 41 skills currently shipped with ASK, organized by category: `coding/` (27), `planning/` (6), and `tooling/` (8), along with descriptions for each.
 
 ## Meta
 
