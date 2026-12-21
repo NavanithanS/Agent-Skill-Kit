@@ -1,7 +1,7 @@
 name: ask-pdf-processing
 version: 1.0.0
 category: tooling
-description: PDF text extraction, form filling, and merging using pypdf and pdfplumber
+description: Extracts text and tables from PDFs, fills PDF forms and merges PDFs with pypdf and pdfplumber. Use when a task reads, fills or combines PDF documents. Not for creating new PDFs or OCR on scanned pages.
 tags:
   - pdf
   - extraction

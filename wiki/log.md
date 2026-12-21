@@ -289,3 +289,10 @@ Open: `PUBLISHING.md` says to tag `vX.Y.Z`, but existing tags have no `v` (`0.10
 - The rules check passes with a `<critical_constraints>` block or a `## Rules` heading. Message: "Missing rules section".
 - README SKILL.md format example uses plain rules. Two new tests in `tests/test_token_analyzer.py`.
 - Tests 65 passed. `ask skill lint` 41/41.
+
+## [2026-12-21] update | Prompt audit leftovers
+- security-sentinel: the three "✅ MUST" rules are plain rules with reasons (check before commit or deploy; stop and warn on a secret; require parameterized queries). smart-booking-test: `target_url` input says "find the route in the code".
+- Audit routing: system-architect-prime, conceptual-integrity-sentinel and parallel-auditor pointed general repo audits to `improve`, which is not in the library (and so never installed by `ask copy`). They now point to real skills: architecture score → system-architect-prime, dead code and bloat → conceptual-integrity-sentinel, security → owasp-security-review, parallel only on request → parallel-auditor. Changed in both `skill.yaml` and SKILL.md.
+- bug-finder, python-refactor, pdf-processing: new descriptions that say what the skill does, when to use it and what it is not for. bug-finder and python-refactor README front matter updated by hand (the frontmatter script does not rewrite an existing description).
+- Note for `ask test`: the scorer is TF-IDF with no stop words, so filler words in a description ("it", "the", "this", "a", "files") pull unrelated prompts toward it. The first bug-finder draft stole an explaining-code prompt and an ste-writing prompt this way.
+- Tests 51 passed, 1 skipped. `ask validate` 41/41. `ask skill lint` 41/41. `ask test`: no prompt changed owner; one ste-writing miss became contested (22 clear, 3 contested, 5 miss, was 22/2/6).

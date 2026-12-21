@@ -1,11 +1,11 @@
 ---
 title: Python Refactor
-description: Best practices and guidelines for Python code refactoring. For Codex, Gemini CLI, Claude Code, Antigravity and Cursor.
+description: Refactors working Python code for readability and maintainability in small, test-backed steps without changing behaviour.
 ---
 
 # Python Refactor
 
-Best practices and guidelines for Python code refactoring.
+Refactors working Python code for readability and maintainability in small, test-backed steps without changing behaviour.
 
 ## Purpose
 

@@ -1,6 +1,6 @@
 ---
 name: ask-bug-finder
-description: Systematic debugging with reproduction, isolation, and hypothesis testing.
+description: Debugs errors, failing tests, crashes and unexpected behaviour by reproducing each failure, isolating its cause and testing one hypothesis per change, then fixes root causes and adds regression tests. Not for reviewing working code.
 triggers: ["help find this bug", "debug this error", "why is this failing", "systematic debugging"]
 ---
 

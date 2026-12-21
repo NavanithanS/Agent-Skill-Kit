@@ -1,6 +1,6 @@
 ---
 name: ask-conceptual-integrity-sentinel
-description: Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For a general repo audit, use improve.
+description: Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For an architecture health score, use ask-system-architect-prime; for a security audit, use ask-owasp-security-review.
 triggers: ["find dead code", "abstraction bloat", "audit for complexity", "why is codebase fragile"]
 ---
 

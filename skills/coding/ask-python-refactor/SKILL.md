@@ -1,6 +1,6 @@
 ---
 name: ask-python-refactor
-description: Python refactoring for readability, maintainability, and performance.
+description: Refactors working Python code for readability and maintainability in small, test-backed steps without changing behaviour, covering naming, smaller functions, code smells and Pythonic idioms. Use when asked to refactor, clean up or make Python code more Pythonic. Not for fixing bugs or other languages.
 triggers: ["refactor python", "improve python code", "make pythonic", "remove code smells"]
 ---
 
