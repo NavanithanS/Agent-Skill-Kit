@@ -1,5 +1,5 @@
 name: ask-db-migration-assistant
-version: 1.0.0
+version: 1.0.1
 description: Ensures safe database schema updates by requiring migration and rollback scripts before execution.
 category: coding
 agents:

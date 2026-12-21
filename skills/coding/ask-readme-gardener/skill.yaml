@@ -1,5 +1,5 @@
 name: ask-readme-gardener
-version: 1.0.0
+version: 1.0.1
 description: Keeps documentation in sync with code by updating the README.md when features or APIs are added.
 category: coding
 agents:

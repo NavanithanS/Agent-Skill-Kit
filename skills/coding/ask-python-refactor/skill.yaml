@@ -1,5 +1,5 @@
 name: ask-python-refactor
-version: 1.0.0
+version: 1.0.1
 category: coding
 description: Refactors working Python code for readability and maintainability in small, test-backed steps without changing behaviour, covering naming, smaller functions, code smells and Pythonic idioms. Use when asked to refactor, clean up or make Python code more Pythonic. Not for fixing bugs or other languages.
 tags:

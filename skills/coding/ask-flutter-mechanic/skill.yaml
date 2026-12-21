@@ -1,5 +1,5 @@
 name: ask-flutter-mechanic
-version: 1.0.0
+version: 1.0.1
 category: coding
 description: Maintenance skill for Flutter projects using FVM. Handles clean builds, iOS/Android specific fixes, asset generation, and release protocols.
 tags:

@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generated": "2026-12-21T09:51:33.737779",
+  "generated": "2026-12-21T10:10:31.265035",
   "skills": [
     {
       "name": "ask-add-agent",
@@ -13,7 +13,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "add agent support",
         "create adapter",
@@ -33,7 +33,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "log adr",
         "record decision",
@@ -53,7 +53,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "brainstorm this",
         "have an idea",
@@ -73,7 +73,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "help find this bug",
         "debug this error",
@@ -93,7 +93,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "plan this epic",
         "break into tickets",
@@ -112,7 +112,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [],
       "path": "coding/ask-code-reviewer"
     },
@@ -127,7 +127,7 @@
         "claude",
         "codex"
       ],
-      "version": "1.3.0",
+      "version": "1.3.1",
       "triggers": [
         "review my changes",
         "help commit",
@@ -147,7 +147,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "create component",
         "scaffold ui",
@@ -166,7 +166,7 @@
         "claude",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "find dead code",
         "abstraction bloat",
@@ -186,7 +186,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "add column",
         "database migration",
@@ -206,7 +206,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "optimize dockerfile",
         "debug container",
@@ -226,7 +226,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "effective code",
         "llm coding",
@@ -246,7 +246,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.1.0",
+      "version": "1.1.1",
       "triggers": [
         "explain this code",
         "help me understand",
@@ -268,7 +268,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "scaffold fastapi",
         "pydantic model",
@@ -288,7 +288,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "flutter screen",
         "create flutter service",
@@ -308,7 +308,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "clean flutter build",
         "fix ios build",
@@ -328,7 +328,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "hold code",
         "don't code yet",
@@ -350,7 +350,7 @@
         "claude",
         "antigravity"
       ],
-      "version": "1.0.1",
+      "version": "1.0.2",
       "triggers": [
         "impact analysis",
         "breaking change check",
@@ -370,7 +370,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "scaffold laravel controller",
         "create model migration",
@@ -390,7 +390,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "fix n+1 query",
         "debug laravel queue",
@@ -410,7 +410,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "nextjs page",
         "server action",
@@ -430,7 +430,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [],
       "path": "coding/ask-owasp-security-review"
     },
@@ -444,7 +444,7 @@
         "claude",
         "antigravity"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [],
       "path": "tooling/ask-parallel-auditor"
     },
@@ -459,7 +459,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "extract text from pdf",
         "fill pdf form",
@@ -479,7 +479,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "record decision",
         "we decided to",
@@ -499,7 +499,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "refactor python",
         "improve python code",
@@ -519,7 +519,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "update readme",
         "document api",
@@ -539,7 +539,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "make this readable",
         "simplify this logic",
@@ -559,7 +559,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "scan for secrets",
         "sql injection check",
@@ -579,7 +579,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "shadcn button",
         "style component",
@@ -599,7 +599,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "fix layout",
         "add variant",
@@ -622,7 +622,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "capture as skill",
         "save this workflow",
@@ -642,7 +642,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [],
       "path": "tooling/ask-skill-creator"
     },
@@ -657,7 +657,7 @@
         "claude",
         "cursor"
       ],
-      "version": "2.1.0",
+      "version": "2.1.1",
       "triggers": [],
       "path": "tooling/ask-smart-booking-test"
     },
@@ -670,7 +670,7 @@
         "codex",
         "claude"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [],
       "path": "planning/ask-solution-architect"
     },
@@ -685,7 +685,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "write in STE",
         "simplified technical english",
@@ -706,7 +706,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "architecture health score",
         "architectural audit report",
@@ -726,7 +726,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "generate unit tests",
         "write tests for",
@@ -746,7 +746,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "create vue component",
         "scaffold vue page",
@@ -766,7 +766,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "fix vue reactivity",
         "debug inertia reload",
@@ -786,7 +786,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "init wiki",
         "setup wiki",

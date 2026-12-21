@@ -1,5 +1,5 @@
 name: ask-ste-writing
-version: 1.0.0
+version: 1.0.1
 category: coding
 description: "Rewrites wordy docs, runbooks, PR descriptions and summaries in ~80% ASD-STE100, a controlled language: short sentences, active voice, plain words."
 tags:

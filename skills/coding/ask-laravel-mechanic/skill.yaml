@@ -1,5 +1,5 @@
 name: ask-laravel-mechanic
-version: 1.0.0
+version: 1.0.1
 category: coding
 description: Senior maintenance skill. Enforces "Zero Data Loss" policies and handles Mongo/SQL debugging.
 tags:

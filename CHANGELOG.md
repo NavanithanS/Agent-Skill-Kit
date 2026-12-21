@@ -1,16 +1,30 @@
 # Changelog
 
-## [Unreleased]
+## [0.10.2] - 2026-12-21
 
 ### Improvements
-- **Skill token limits**: `ask-impact-sentinel`, `ask-commit-assistance` and `ask-shadcn-mechanic` are back under the 700-token limit, so `ask skill lint` passes 43/43. impact-sentinel's indexing review now lives in `references/indexing-review.md` and loads only when a change touches a query. No behaviour rules were removed.
+- **Skill text for current Claude models**: Two prompt audits against Claude Opus 5.5 cleaned up skill wording written for older models. Reasoning tags in visible output (`ask-code-reviewer`, `ask-solution-architect`), the standing "must delegate" rule in `ask-parallel-auditor`, pressure wording (`❌ NO / ✅ MUST`, "MUST IMMEDIATELY") and fixed output caps are gone. Constraint lists in more than a dozen skills are now plain rules with reasons. Bad/Good example markers stay.
+- **Skills follow the project first**: `ask-project-memory`, `ask-adr-logger` and `ask-buildmaster` use the project's existing decision log, ADR folder or wiki before creating their own files. `ask-laravel-architect`, `ask-shadcn-architect` and `ask-shadcn-mechanic` follow the project's own instructions and design-system doc over their defaults.
+- **Narrower triggers**: `ask-brainstorm` runs when you ask to brainstorm or the requirements are unclear, not before every creative task. `ask-impact-sentinel` runs its indexing review only when a change adds or changes a query. `ask-commit-assistance` and `ask-python-refactor` commit only when you ask. `ask-component-scaffolder` is for projects without Tailwind; shadcn projects use `ask-shadcn-architect`.
+- **Clearer descriptions**: `ask-bug-finder`, `ask-python-refactor`, `ask-pdf-processing`, `ask-code-reviewer`, `ask-laravel-architect`, `ask-shadcn-mechanic`, `ask-conceptual-integrity-sentinel` and `ask-solution-architect` say what each does and when to use it.
+- **Skill token limits**: `ask-impact-sentinel`, `ask-commit-assistance`, `ask-shadcn-mechanic` and `ask-wiki-init` are back under their token limits, so `ask skill lint` passes 41/41. impact-sentinel's indexing review now lives in `references/indexing-review.md`, and wiki-init's auto-ingestion in `resources/auto-ingestion.md`. Both load only when needed. No behaviour rules were removed.
 - **`ask skill lint` style messages**: "we recommend", "you should" and "consider using" now say "state the rule plainly, with its reason" instead of "use ✅ MUST instead". The rules check accepts a `<critical_constraints>` block or a plain `## Rules` section. The README format example drops the ❌ NO / ✅ MUST markers.
-
-- **Prompt audit leftovers**: `ask-security-sentinel` and `ask-smart-booking-test` drop their last "✅ MUST" / "MUST" lines for plain rules with reasons. `ask-bug-finder`, `ask-python-refactor` and `ask-pdf-processing` get descriptions that say what each does and when to use it, instead of "best practices for…".
+- **Skill versions bumped**: Every skill whose text changed since 0.10.1 has a new patch version, so `ask update` offers the new text.
 
 ### Bug Fixes
+- **Installed skills had two frontmatter blocks.** The universal adapter put its own block above the source block, and Claude Code reads only the first one. Installed skills now have one block with `name`, `description` and `version`.
+- **Trigger phrases never reached Claude Code.** Claude Code picks skills by `description` and ignores `triggers:`. The Claude and universal adapters now add the triggers to the description as "Use for: …".
 - **Audit routing pointed at a missing skill.** `ask-system-architect-prime`, `ask-conceptual-integrity-sentinel` and `ask-parallel-auditor` sent general repo audits to an `improve` skill that isn't in the library. They now point to each other and to `ask-owasp-security-review`.
+- **`ask-docker-expert` contradicted itself.** The pinning rule and the template now agree (`node:24-alpine3.22`), and the obsolete Compose `version` line is gone.
 - **CI: manifest check always failed.** `ask skill compile` stamped the current time into `skills/manifest.json`, so the "manifest is up to date" check saw a diff on every run. Compile now keeps the old timestamp when the skills haven't changed.
+- **CI: Python 3.9 tests could not start.** `ubuntu-latest` moved to an image without Python 3.9. The test job is pinned to `ubuntu-24.04`.
+
+### Removed
+- **`ask-ast-mapper` and `ask-context-janitor`** are no longer in the library (41 skills, was 43). Copies you already installed stay where they are, and `ask update` skips them. Delete their folders by hand if you no longer want them. (`ask purge` removes every `ask-*` skill for an agent, not just these two.)
+
+### Notes
+- No CLI commands, flags, or skill formats changed.
+- Run `ask update` after upgrading to get the new skill text and the single frontmatter block.
 
 ## [0.10.1] - 2026-10-04
 
