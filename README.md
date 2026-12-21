@@ -53,11 +53,11 @@ All skills, with a link to each one's reference page. Full index: **[browse the 
 
 | Skill | Category | What it does |
 |---|---|---|
-| [`ask-bug-finder`](skills/coding/ask-bug-finder/) | coding | Best practices for systematic bug hunting and debugging |
+| [`ask-bug-finder`](skills/coding/ask-bug-finder/) | coding | Debugs errors, failing tests, crashes and unexpected behaviour by reproducing each failure, isolating its cause and testing one hypothesis per change, then fixes root causes and adds regression tests. Not for reviewing working code. |
 | [`ask-code-reviewer`](skills/coding/ask-code-reviewer/) | coding | Reviews code changes, PRs or suspected bugs for correctness, security, performance and style, with fixes ranked by severity. Use for: review my code, check this PR, analyze for bugs, code review. Not for applying fixes or building features. |
 | [`ask-commit-assistance`](skills/coding/ask-commit-assistance/) | coding | Assist with code review and staging. Commits only when the user asks. |
 | [`ask-component-scaffolder`](skills/coding/ask-component-scaffolder/) | coding | Standardizes UI component creation by generating a consistent folder structure and files. |
-| [`ask-conceptual-integrity-sentinel`](skills/coding/ask-conceptual-integrity-sentinel/) | coding | Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For a general repo audit, use improve. |
+| [`ask-conceptual-integrity-sentinel`](skills/coding/ask-conceptual-integrity-sentinel/) | coding | Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For an architecture health score, use ask-system-architect-prime; for a security audit, use ask-owasp-security-review. |
 | [`ask-db-migration-assistant`](skills/coding/ask-db-migration-assistant/) | coding | Ensures safe database schema updates by requiring migration and rollback scripts before execution. |
 | [`ask-docker-expert`](skills/coding/ask-docker-expert/) | coding | Expert guidance on Docker, Docker Compose, and container optimization. Focuses on multi-stage builds and security. |
 | [`ask-effective-llm-coder`](skills/coding/ask-effective-llm-coder/) | coding | Guides the agent in effective LLM-assisted coding using best practices for declarative workflows, simplicity, tenacity, and iterative refinement. |
@@ -70,7 +70,7 @@ All skills, with a link to each one's reference page. Full index: **[browse the 
 | [`ask-laravel-mechanic`](skills/coding/ask-laravel-mechanic/) | coding | Senior maintenance skill. Enforces "Zero Data Loss" policies and handles Mongo/SQL debugging. |
 | [`ask-nextjs-architect`](skills/coding/ask-nextjs-architect/) | coding | Expert scaffolding for Next.js 14+ (App Router). Enforces Server Components, Server Actions, and SEO best practices. |
 | [`ask-owasp-security-review`](skills/coding/ask-owasp-security-review/) | coding | Conduct a thorough static security review of code, identifying vulnerabilities aligned with OWASP Top 10 risks, with severity ratings and remediation suggestions. |
-| [`ask-python-refactor`](skills/coding/ask-python-refactor/) | coding | Best practices and guidelines for Python code refactoring |
+| [`ask-python-refactor`](skills/coding/ask-python-refactor/) | coding | Refactors working Python code for readability and maintainability in small, test-backed steps without changing behaviour, covering naming, smaller functions, code smells and Pythonic idioms. Use when asked to refactor, clean up or make Python code more Pythonic. Not for fixing bugs or other languages. |
 | [`ask-readme-gardener`](skills/coding/ask-readme-gardener/) | coding | Keeps documentation in sync with code by updating the README.md when features or APIs are added. |
 | [`ask-refactoring-readability`](skills/coding/ask-refactoring-readability/) | coding | Refactor code to enhance readability, following principles like DRY, meaningful names, and modularization. |
 | [`ask-security-sentinel`](skills/coding/ask-security-sentinel/) | coding | Pre-flight security checker. Scans for exposed secrets and vulnerable patterns properly. |
@@ -87,12 +87,12 @@ All skills, with a link to each one's reference page. Full index: **[browse the 
 | [`ask-project-memory`](skills/planning/ask-project-memory/) | planning | Maintains a 'Project Brain' by recording architectural decisions and tech stack choices in a memory file. |
 | [`ask-solution-architect`](skills/planning/ask-solution-architect/) | planning | Runs structured ideation and architecture sessions (SCAMPER, Six Thinking Hats, Design Thinking) and compares options in tables. Not for code generation. |
 | [`ask-add-agent`](skills/tooling/ask-add-agent/) | tooling | How to add support for new AI code editors to Agent Skill Kit |
-| [`ask-parallel-auditor`](skills/tooling/ask-parallel-auditor/) | tooling | Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a general repo audit, use improve. |
-| [`ask-pdf-processing`](skills/tooling/ask-pdf-processing/) | tooling | PDF text extraction, form filling, and merging using pypdf and pdfplumber |
+| [`ask-parallel-auditor`](skills/tooling/ask-parallel-auditor/) | tooling | Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a single-pass audit, use ask-system-architect-prime or ask-conceptual-integrity-sentinel. |
+| [`ask-pdf-processing`](skills/tooling/ask-pdf-processing/) | tooling | Extracts text and tables from PDFs, fills PDF forms and merges PDFs with pypdf and pdfplumber. Use when a task reads, fills or combines PDF documents. Not for creating new PDFs or OCR on scanned pages. |
 | [`ask-skill-capture`](skills/tooling/ask-skill-capture/) | tooling | Meta-skill. Analyzes the current session's lessons and saves them as a permanent reusable skill. |
 | [`ask-skill-creator`](skills/tooling/ask-skill-creator/) | tooling | Teaches AI agents how to create skills for Agent Skill Kit |
 | [`ask-smart-booking-test`](skills/tooling/ask-smart-booking-test/) | tooling | An advanced autonomous testing skill for verifying end-to-end booking flows. Specializes in Flights, Movies, and Tours with integrated Payment Gateway testing. |
-| [`ask-system-architect-prime`](skills/tooling/ask-system-architect-prime/) | tooling | Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. For a general repo audit or improvement plans, use improve |
+| [`ask-system-architect-prime`](skills/tooling/ask-system-architect-prime/) | tooling | Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. Use when asked for an architecture score, health grade or Burn List. For dead code and abstraction bloat, use ask-conceptual-integrity-sentinel; for a security audit, use ask-owasp-security-review. |
 | [`ask-wiki-init`](skills/tooling/ask-wiki-init/) | tooling | Scaffolds the LLM Wiki pattern into any project — a persistent, compounding knowledge base maintained by AI agents. |
 
 <!-- SKILLS:END -->

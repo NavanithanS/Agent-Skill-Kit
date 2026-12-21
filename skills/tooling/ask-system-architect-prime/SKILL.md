@@ -1,6 +1,6 @@
 ---
 name: ask-system-architect-prime
-description: Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. For a general repo audit or improvement plans, use improve.
+description: Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. Use when asked for an architecture score, health grade or Burn List. For dead code and abstraction bloat, use ask-conceptual-integrity-sentinel; for a security audit, use ask-owasp-security-review.
 triggers: ["architecture health score", "architectural audit report", "complexity score", "burn list"]
 ---
 

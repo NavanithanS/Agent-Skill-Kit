@@ -1,7 +1,7 @@
 name: ask-parallel-auditor
 version: 1.0.0
 category: tooling
-description: Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a general repo audit, use improve.
+description: Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a single-pass audit, use ask-system-architect-prime or ask-conceptual-integrity-sentinel.
 tags:
   - orchestrator
   - parallel

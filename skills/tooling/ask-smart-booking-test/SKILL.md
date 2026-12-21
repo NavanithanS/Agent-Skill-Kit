@@ -12,7 +12,7 @@ permissions:
   - filesystem:read
 inputs:
   target_url:
-    description: The specific URL to test. If omitted, the agent MUST find the route in the code.
+    description: The specific URL to test. If omitted, find the route in the code.
     required: false
   flow_type:
     description: Override for flow detection.

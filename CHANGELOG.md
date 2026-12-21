@@ -6,7 +6,10 @@
 - **Skill token limits**: `ask-impact-sentinel`, `ask-commit-assistance` and `ask-shadcn-mechanic` are back under the 700-token limit, so `ask skill lint` passes 43/43. impact-sentinel's indexing review now lives in `references/indexing-review.md` and loads only when a change touches a query. No behaviour rules were removed.
 - **`ask skill lint` style messages**: "we recommend", "you should" and "consider using" now say "state the rule plainly, with its reason" instead of "use ✅ MUST instead". The rules check accepts a `<critical_constraints>` block or a plain `## Rules` section. The README format example drops the ❌ NO / ✅ MUST markers.
 
+- **Prompt audit leftovers**: `ask-security-sentinel` and `ask-smart-booking-test` drop their last "✅ MUST" / "MUST" lines for plain rules with reasons. `ask-bug-finder`, `ask-python-refactor` and `ask-pdf-processing` get descriptions that say what each does and when to use it, instead of "best practices for…".
+
 ### Bug Fixes
+- **Audit routing pointed at a missing skill.** `ask-system-architect-prime`, `ask-conceptual-integrity-sentinel` and `ask-parallel-auditor` sent general repo audits to an `improve` skill that isn't in the library. They now point to each other and to `ask-owasp-security-review`.
 - **CI: manifest check always failed.** `ask skill compile` stamped the current time into `skills/manifest.json`, so the "manifest is up to date" check saw a diff on every run. Compile now keeps the old timestamp when the skills haven't changed.
 
 ## [0.10.1] - 2026-10-04

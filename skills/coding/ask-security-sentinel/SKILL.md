@@ -5,9 +5,9 @@ triggers: ["scan for secrets", "sql injection check", "security check", "verify 
 ---
 
 <critical_constraints>
-✅ MUST run before git commit or deploy
-✅ MUST halt and warn if secrets found
-✅ MUST enforce parameterized queries
+- Run this check before a git commit or a deploy, so secrets and injection bugs are caught before they leave the machine.
+- If you find a secret, stop and warn the user before going on, because a committed secret stays in git history even after it is deleted.
+- Require parameterized queries, because SQL built from strings lets user input change the query.
 </critical_constraints>
 
 <secret_patterns>
