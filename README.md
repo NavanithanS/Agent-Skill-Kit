@@ -80,7 +80,7 @@ All skills, with a link to each one's reference page. Full index: **[browse the 
 | [`ask-unit-test-generation`](skills/coding/ask-unit-test-generation/) | coding | Automates creation of comprehensive unit tests for functions or classes, emphasizing coverage of edge cases and assertions. |
 | [`ask-vue-architect`](skills/coding/ask-vue-architect/) | coding | Expert scaffolding for Vue 3. Specialized for Laravel Inertia stacks, but supports Nuxt/Vite. Enforces Composition API & TypeScript. |
 | [`ask-vue-mechanic`](skills/coding/ask-vue-mechanic/) | coding | Expert maintenance skill for Vue 3 within Laravel Inertia. Fixes navigation reloads, prop mismatches, and reactivity issues. |
-| [`ask-adr-logger`](skills/planning/ask-adr-logger/) | planning | Automatically records Architectural Decision Records (ADRs) when a significant technical decision is made. |
+| [`ask-adr-logger`](skills/planning/ask-adr-logger/) | planning | Writes an Architectural Decision Record (ADR) when the user asks for one. For recording decisions in general, use ask-project-memory. |
 | [`ask-brainstorm`](skills/planning/ask-brainstorm/) | planning | Explores user intent, requirements, and design before implementation, when the user asks to brainstorm or the requirements are unclear. |
 | [`ask-buildmaster`](skills/planning/ask-buildmaster/) | planning | Smart Epic Orchestration Agent - Acts as PM + Tech Lead + Delivery Manager for epic planning, execution, and delivery. |
 | [`ask-hold-code`](skills/planning/ask-hold-code/) | planning | Planning-mode lock that prevents code generation until the user explicitly approves implementation. |

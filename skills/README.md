@@ -235,7 +235,7 @@ ask copy claude --skill ask-vue-mechanic
 
 ### [ask-adr-logger](planning/ask-adr-logger/)
 
-Automatically records Architectural Decision Records (ADRs) when a significant technical decision is made.
+Writes an Architectural Decision Record (ADR) when the user asks for one. For recording decisions in general, use ask-project-memory.
 
 ```bash
 ask copy claude --skill ask-adr-logger
