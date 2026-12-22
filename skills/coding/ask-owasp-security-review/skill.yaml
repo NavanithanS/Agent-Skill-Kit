@@ -1,5 +1,5 @@
 name: ask-owasp-security-review
-version: 1.0.0
+version: 1.0.1
 category: coding
 description: Conduct a thorough static security review of code, identifying vulnerabilities aligned with OWASP Top 10 risks, with severity ratings and remediation suggestions.
 tags:

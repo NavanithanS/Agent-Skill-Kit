@@ -1,5 +1,5 @@
 name: ask-laravel-architect
-version: 1.0.0
+version: 1.0.1
 category: coding
 description: 'Laravel scaffolding for SQL or MongoDB (official or Jenssegers driver), SoftDeletes, and API standards. Use when scaffolding Laravel controllers, models or migrations, or asking about Eloquent practices.'
 tags:

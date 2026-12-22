@@ -1,5 +1,5 @@
 name: ask-adr-logger
-version: 1.0.0
+version: 1.0.1
 description: Writes an Architectural Decision Record (ADR) when the user asks for one. For recording decisions in general, use ask-project-memory.
 category: planning
 agents:

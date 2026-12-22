@@ -8,7 +8,7 @@ sources: 1
 
 # Skills Catalog
 
-All skills in `skills/` as of 2026-10-04. Total: **43** registered skills across **3** categories (`coding/` 27, `planning/` 6, `tooling/` 10).
+All skills in `skills/` as of 2026-12-21. Total: **41** registered skills across **3** categories (`coding/` 27, `planning/` 6, `tooling/` 8).
 
 > **Superseded:** an earlier lint pass recorded `workflows/` as holding 1 skill.
 > It holds none — see below.

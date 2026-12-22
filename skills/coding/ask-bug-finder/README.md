@@ -1,11 +1,11 @@
 ---
 title: Bug Finder
-description: Best practices for systematic bug hunting and debugging. For Codex, Gemini CLI, Claude Code, Antigravity and Cursor.
+description: Debugs errors, failing tests and crashes by reproducing them, isolating the cause and testing one hypothesis at a time.
 ---
 
 # Bug Finder
 
-Best practices for systematic bug hunting and debugging.
+Debugs errors, failing tests, crashes and unexpected behaviour: reproduce, isolate, test one hypothesis at a time, then fix the root cause with a regression test.
 
 ## Purpose
 

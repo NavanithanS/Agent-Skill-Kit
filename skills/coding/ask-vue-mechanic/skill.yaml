@@ -1,5 +1,5 @@
 name: ask-vue-mechanic
-version: 1.0.0
+version: 1.0.1
 category: coding
 description: Expert maintenance skill for Vue 3 within Laravel Inertia. Fixes navigation reloads, prop mismatches, and reactivity issues.
 tags:

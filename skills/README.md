@@ -17,7 +17,7 @@ Prefer a UI? Use the [interactive command builder](https://navanithans.github.io
 
 ### [ask-bug-finder](coding/ask-bug-finder/)
 
-Best practices for systematic bug hunting and debugging
+Debugs errors, failing tests, crashes and unexpected behaviour by reproducing each failure, isolating its cause and testing one hypothesis per change, then fixes root causes and adds regression tests. Not for reviewing working code.
 
 ```bash
 ask copy claude --skill ask-bug-finder
@@ -49,7 +49,7 @@ ask copy claude --skill ask-component-scaffolder
 
 ### [ask-conceptual-integrity-sentinel](coding/ask-conceptual-integrity-sentinel/)
 
-Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For a general repo audit, use improve.
+Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For an architecture health score, use ask-system-architect-prime; for a security audit, use ask-owasp-security-review.
 
 ```bash
 ask copy claude --skill ask-conceptual-integrity-sentinel
@@ -153,7 +153,7 @@ ask copy claude --skill ask-owasp-security-review
 
 ### [ask-python-refactor](coding/ask-python-refactor/)
 
-Best practices and guidelines for Python code refactoring
+Refactors working Python code for readability and maintainability in small, test-backed steps without changing behaviour, covering naming, smaller functions, code smells and Pythonic idioms. Use when asked to refactor, clean up or make Python code more Pythonic. Not for fixing bugs or other languages.
 
 ```bash
 ask copy claude --skill ask-python-refactor
@@ -293,7 +293,7 @@ ask copy claude --skill ask-add-agent
 
 ### [ask-parallel-auditor](tooling/ask-parallel-auditor/)
 
-Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a general repo audit, use improve.
+Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a single-pass audit, use ask-system-architect-prime or ask-conceptual-integrity-sentinel.
 
 ```bash
 ask copy claude --skill ask-parallel-auditor
@@ -301,7 +301,7 @@ ask copy claude --skill ask-parallel-auditor
 
 ### [ask-pdf-processing](tooling/ask-pdf-processing/)
 
-PDF text extraction, form filling, and merging using pypdf and pdfplumber
+Extracts text and tables from PDFs, fills PDF forms and merges PDFs with pypdf and pdfplumber. Use when a task reads, fills or combines PDF documents. Not for creating new PDFs or OCR on scanned pages.
 
 ```bash
 ask copy claude --skill ask-pdf-processing
@@ -333,7 +333,7 @@ ask copy claude --skill ask-smart-booking-test
 
 ### [ask-system-architect-prime](tooling/ask-system-architect-prime/)
 
-Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. For a general repo audit or improvement plans, use improve
+Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. Use when asked for an architecture score, health grade or Burn List. For dead code and abstraction bloat, use ask-conceptual-integrity-sentinel; for a security audit, use ask-owasp-security-review.
 
 ```bash
 ask copy claude --skill ask-system-architect-prime

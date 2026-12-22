@@ -1,5 +1,5 @@
 name: ask-explaining-code
-version: 1.1.0
+version: 1.1.1
 category: coding
 description: "Explains code, diffs and agent changes step by step with analogies: STE prose, diagrams of how modules connect, or a self-contained HTML explainer."
 tags:

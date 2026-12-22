@@ -1,5 +1,41 @@
 # 🚀 Agent Skill Kit Releases
 
+## v0.10.2
+**Date**: December 21, 2026
+**Theme**: Skills That Reach the Agent Intact
+
+Two prompt audits against current Claude models found skill text written for
+older ones, and an install bug that kept Claude Code from seeing trigger
+phrases at all. This release fixes both. No commands, flags or skill formats
+changed.
+
+### 🧩 Installed Skills Now Read Correctly
+- **One frontmatter block per skill.** The universal adapter put its own block above the skill's block, and Claude Code reads only the first one. Installed skills now carry one block with `name`, `description` and `version`.
+- **Triggers reach Claude Code.** Claude Code picks a skill by its `description` and ignores `triggers:`. The trigger phrases are now added to the description as "Use for: …".
+
+### ✂️ Plain Rules Instead of Pressure Wording
+- `❌ NO / ✅ MUST` lists, "MUST IMMEDIATELY" and similar boosters are now plain rules with their reasons, across more than a dozen skills.
+- No reasoning tags in visible output (`ask-code-reviewer`, `ask-solution-architect`), no standing "must delegate" rule (`ask-parallel-auditor`), no fixed output caps.
+- `ask skill lint` now suggests "state the rule plainly, with its reason" instead of pushing you back to ✅ MUST.
+
+### 🎯 Skills That Fit Your Project
+- Decision-log skills (`ask-project-memory`, `ask-adr-logger`, `ask-buildmaster`) use your existing decision log, ADR folder or wiki first.
+- `ask-laravel-architect`, `ask-shadcn-architect` and `ask-shadcn-mechanic` follow your project's own instructions and design system over their defaults.
+- `ask-commit-assistance` and `ask-python-refactor` commit only when you ask. `ask-brainstorm` runs when you ask for it or the requirements are unclear.
+- Repo audits route to skills that exist. Three audit skills pointed general audits to an `improve` skill that was never in the library.
+- Clearer descriptions for `ask-bug-finder`, `ask-python-refactor`, `ask-pdf-processing` and five more.
+
+### 🗑️ Removed
+- `ask-ast-mapper` and `ask-context-janitor` left the library (41 skills, was 43). Installed copies stay until you delete their folders.
+
+### ⬆️ Upgrading
+Every changed skill has a new patch version, so `ask update` picks them up.
+
+```bash
+pip install --upgrade agent-skill-kit
+ask update
+```
+
 ## v0.10.1
 **Date**: October 4, 2026
 **Theme**: Output You Can Read

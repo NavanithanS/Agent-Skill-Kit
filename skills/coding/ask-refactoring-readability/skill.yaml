@@ -1,5 +1,5 @@
 name: ask-refactoring-readability
-version: 1.0.0
+version: 1.0.1
 category: coding
 description: Refactor code to enhance readability, following principles like DRY, meaningful names, and modularization.
 tags:

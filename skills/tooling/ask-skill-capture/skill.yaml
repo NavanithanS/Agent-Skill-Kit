@@ -1,5 +1,5 @@
 name: ask-skill-capture
-version: 1.0.0
+version: 1.0.1
 category: tooling
 description: Meta-skill. Analyzes the current session's lessons and saves them as a permanent reusable skill.
 tags:

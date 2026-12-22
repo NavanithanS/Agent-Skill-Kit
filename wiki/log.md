@@ -297,6 +297,23 @@ Open: `PUBLISHING.md` says to tag `vX.Y.Z`, but existing tags have no `v` (`0.10
 - Generic or repeated text removed from bug-finder, effective-llm-coder and parallel-auditor. explaining-code: the answer structure is now optional by part.
 - Known gap: `ask add-agent` strips the leading dot from the paths it is given (`lstrip("./")` in `ask/commands/add_agent.py`), so `.windsurf/rules` becomes `windsurf/rules`. The skill says to check `target_dir`.
 
+## [2026-12-21] update | Prompt audit leftovers
+- security-sentinel: the three "✅ MUST" rules are plain rules with reasons (check before commit or deploy; stop and warn on a secret; require parameterized queries). smart-booking-test: `target_url` input says "find the route in the code".
+- Audit routing: system-architect-prime, conceptual-integrity-sentinel and parallel-auditor pointed general repo audits to `improve`, which is not in the library (and so never installed by `ask copy`). They now point to real skills: architecture score → system-architect-prime, dead code and bloat → conceptual-integrity-sentinel, security → owasp-security-review, parallel only on request → parallel-auditor. Changed in both `skill.yaml` and SKILL.md.
+- bug-finder, python-refactor, pdf-processing: new descriptions that say what the skill does, when to use it and what it is not for. bug-finder and python-refactor README front matter updated by hand (the frontmatter script does not rewrite an existing description).
+- Note for `ask test`: the scorer is TF-IDF with no stop words, so filler words in a description ("it", "the", "this", "a", "files") pull unrelated prompts toward it. The first bug-finder draft stole an explaining-code prompt and an ste-writing prompt this way.
+- Tests 51 passed, 1 skipped. `ask validate` 41/41. `ask skill lint` 41/41. `ask test`: no prompt changed owner; one ste-writing miss became contested (22 clear, 3 contested, 5 miss, was 22/2/6).
+
+## [2026-12-21] update | v0.10.2 release prep
+Version bumped 0.10.1 → 0.10.2 (patch). No CLI commands, flags or skill formats changed. Covers PR #3 (adapter frontmatter fix and prompt audits), the Dec 10 skill sync and skill removals, PR #5 (linter wording) and PR #6 (audit leftovers).
+
+- Files bumped: `pyproject.toml`, `CITATION.cff`, `wiki/overview.md`, `wiki/index.md`. Skill counts in the wiki corrected to 41 (tooling 8) after ask-ast-mapper and ask-context-janitor left the library.
+- Every skill whose `SKILL.md` or `skill.yaml` changed since 0.10.1 got a patch bump in `skill.yaml` (all 41). Reason: `ask update` offers a skill only when the installed version differs from the library version, so without the bumps users on a versioned 0.10.x install would get "All skills are up to date" and keep the old text. Installs from before the frontmatter fix have no `version` line and read as 0.0.0, so they update either way. Checked: a 0.10.1 install of two skills updated to one frontmatter block with `version: 1.0.1`, and a second `ask update` reported nothing to do.
+- Note: six SKILL.md files still carry their own `version:` line, and two disagree with `skill.yaml` (skill-creator 2.0.0 vs 1.0.0, smart-booking-test 1.0.0 vs 2.1.x). `skill.yaml` is what the registry reads and the adapters strip the source frontmatter, so this has no effect on installs. Left as is.
+- Written: `CHANGELOG.md` [0.10.2] (replaces [Unreleased], which only had the PR #5 and #6 items), `RELEASE_NOTES.md` v0.10.2, `TWEET.md`. Manifest recompiled, site regenerated.
+- Not bumped yet: `agent-skill-kit.rb` and `Formula/agent-skill-kit.rb`. Their sha256 comes from the PyPI sdist, so they are bumped after publish (see `concepts/release-protocol.md`).
+- Still open: `PUBLISHING.md` says to tag `vX.Y.Z`; existing tags have no `v`. `TAP_GITHUB_TOKEN` lacked write access at 0.10.1; unknown whether that was fixed.
+
 ## [2026-12-22] update | Dropped the validation gate from `ask-code-reviewer`
 
 The tone check was a generic self-check. Its one real rule, that every critical issue needs a fix, moved into the report step.

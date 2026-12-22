@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "generated": "2026-12-22T10:47:30.547742",
+  "generated": "2026-12-22T12:35:34.940087",
   "skills": [
     {
       "name": "ask-add-agent",
@@ -13,7 +13,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "add agent support",
         "create adapter",
@@ -33,7 +33,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "log adr",
         "create adr",
@@ -52,7 +52,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "brainstorm this",
         "have an idea",
@@ -63,7 +63,7 @@
     },
     {
       "name": "ask-bug-finder",
-      "description": "Best practices for systematic bug hunting and debugging",
+      "description": "Debugs errors, failing tests, crashes and unexpected behaviour by reproducing each failure, isolating its cause and testing one hypothesis per change, then fixes root causes and adds regression tests. Not for reviewing working code.",
       "category": "coding",
       "agents": [
         "codex",
@@ -72,7 +72,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "help find this bug",
         "debug this error",
@@ -92,7 +92,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "plan this epic",
         "break into tickets",
@@ -111,7 +111,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [],
       "path": "coding/ask-code-reviewer"
     },
@@ -126,7 +126,7 @@
         "claude",
         "codex"
       ],
-      "version": "1.3.0",
+      "version": "1.3.1",
       "triggers": [
         "review my changes",
         "help commit",
@@ -146,7 +146,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "create component",
         "scaffold ui",
@@ -157,7 +157,7 @@
     },
     {
       "name": "ask-conceptual-integrity-sentinel",
-      "description": "Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For a general repo audit, use improve.",
+      "description": "Hunts dead code, bloated abstractions and architectural drift, and writes SENTINEL_REPORT.md. For an architecture health score, use ask-system-architect-prime; for a security audit, use ask-owasp-security-review.",
       "category": "coding",
       "agents": [
         "antigravity",
@@ -165,7 +165,7 @@
         "claude",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "find dead code",
         "abstraction bloat",
@@ -185,7 +185,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "add column",
         "database migration",
@@ -205,7 +205,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "optimize dockerfile",
         "debug container",
@@ -225,7 +225,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "effective code",
         "llm coding",
@@ -245,7 +245,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.1.0",
+      "version": "1.1.1",
       "triggers": [
         "explain this code",
         "help me understand",
@@ -267,7 +267,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "scaffold fastapi",
         "pydantic model",
@@ -287,7 +287,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "flutter screen",
         "create flutter service",
@@ -307,7 +307,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "clean flutter build",
         "fix ios build",
@@ -327,7 +327,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "hold code",
         "don't code yet",
@@ -349,7 +349,7 @@
         "claude",
         "antigravity"
       ],
-      "version": "1.0.1",
+      "version": "1.0.2",
       "triggers": [
         "impact analysis",
         "breaking change check",
@@ -369,7 +369,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "scaffold laravel controller",
         "create model migration",
@@ -389,7 +389,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "fix n+1 query",
         "debug laravel queue",
@@ -409,7 +409,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "nextjs page",
         "server action",
@@ -429,13 +429,13 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [],
       "path": "coding/ask-owasp-security-review"
     },
     {
       "name": "ask-parallel-auditor",
-      "description": "Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a general repo audit, use improve.",
+      "description": "Splits a very large repository into independent chunks and runs read-only audit subagents on them in parallel. Use only when asked for a parallel or chunked audit; for a single-pass audit, use ask-system-architect-prime or ask-conceptual-integrity-sentinel.",
       "category": "tooling",
       "agents": [
         "codex",
@@ -443,13 +443,13 @@
         "claude",
         "antigravity"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [],
       "path": "tooling/ask-parallel-auditor"
     },
     {
       "name": "ask-pdf-processing",
-      "description": "PDF text extraction, form filling, and merging using pypdf and pdfplumber",
+      "description": "Extracts text and tables from PDFs, fills PDF forms and merges PDFs with pypdf and pdfplumber. Use when a task reads, fills or combines PDF documents. Not for creating new PDFs or OCR on scanned pages.",
       "category": "tooling",
       "agents": [
         "codex",
@@ -458,7 +458,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "extract text from pdf",
         "fill pdf form",
@@ -478,7 +478,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "record decision",
         "we decided to",
@@ -489,7 +489,7 @@
     },
     {
       "name": "ask-python-refactor",
-      "description": "Best practices and guidelines for Python code refactoring",
+      "description": "Refactors working Python code for readability and maintainability in small, test-backed steps without changing behaviour, covering naming, smaller functions, code smells and Pythonic idioms. Use when asked to refactor, clean up or make Python code more Pythonic. Not for fixing bugs or other languages.",
       "category": "coding",
       "agents": [
         "codex",
@@ -498,7 +498,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "refactor python",
         "improve python code",
@@ -518,7 +518,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "update readme",
         "document api",
@@ -538,7 +538,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "make this readable",
         "simplify this logic",
@@ -558,7 +558,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "scan for secrets",
         "sql injection check",
@@ -578,7 +578,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "shadcn button",
         "style component",
@@ -598,7 +598,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "fix layout",
         "add variant",
@@ -621,7 +621,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "capture as skill",
         "save this workflow",
@@ -641,7 +641,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [],
       "path": "tooling/ask-skill-creator"
     },
@@ -656,7 +656,7 @@
         "claude",
         "cursor"
       ],
-      "version": "2.1.0",
+      "version": "2.1.1",
       "triggers": [],
       "path": "tooling/ask-smart-booking-test"
     },
@@ -669,7 +669,7 @@
         "codex",
         "claude"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [],
       "path": "planning/ask-solution-architect"
     },
@@ -684,7 +684,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "write in STE",
         "simplified technical english",
@@ -696,7 +696,7 @@
     },
     {
       "name": "ask-system-architect-prime",
-      "description": "Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. For a general repo audit or improvement plans, use improve",
+      "description": "Scores a repository's architecture (complexity, coverage, circular dependencies) and writes ARCHITECTURAL_AUDIT.md with a health grade and a Burn List. Use when asked for an architecture score, health grade or Burn List. For dead code and abstraction bloat, use ask-conceptual-integrity-sentinel; for a security audit, use ask-owasp-security-review.",
       "category": "tooling",
       "agents": [
         "codex",
@@ -705,7 +705,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "architecture health score",
         "architectural audit report",
@@ -725,7 +725,7 @@
         "antigravity",
         "cursor"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "generate unit tests",
         "write tests for",
@@ -745,7 +745,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "create vue component",
         "scaffold vue page",
@@ -765,7 +765,7 @@
         "cursor",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "fix vue reactivity",
         "debug inertia reload",
@@ -785,7 +785,7 @@
         "antigravity",
         "codex"
       ],
-      "version": "1.0.0",
+      "version": "1.0.1",
       "triggers": [
         "init wiki",
         "setup wiki",
