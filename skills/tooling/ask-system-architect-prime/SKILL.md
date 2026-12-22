@@ -24,6 +24,7 @@ triggers: ["architecture health score", "architectural audit report", "complexit
 </workflow>
 
 <health_score>
+Take complexity, coverage and circular-dependency figures from a tool or an existing report, and name the source. If a figure was not measured, write "not measured", leave it out of the grade, and say the grade is partial.
 A+: CC<10 avg, 80%+ coverage, no circular deps, no secrets
 A: CC<15 avg, 70%+ coverage
 B: CC<20 avg, 50%+ coverage

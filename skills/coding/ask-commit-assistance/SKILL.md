@@ -27,7 +27,7 @@ This skill assists in the "pre-commit" phase: scanning for secrets, reviewing ne
    - Markers: TODO, FIXME, HACK
 5. **Code review**: bugs, naming, refactoring opportunities, atomic splits.
 6. **Stage** the reviewed and approved files, including your documentation updates.
-7. **Ticket**: Ask whether the commit relates to an issue or ticket (e.g., `#123`).
+7. **Ticket**: If the branch name, the plan or the conversation names an issue or ticket (e.g., `#123`), reference it in the message.
 8. **Draft message**: two options, detailed and short (format below).
 9. **Commit or hand over**: commit and report the hash if the user asked; otherwise give the `git commit -m "..."` command.
 </workflow>

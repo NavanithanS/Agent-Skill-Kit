@@ -289,3 +289,20 @@ Open: `PUBLISHING.md` says to tag `vX.Y.Z`, but existing tags have no `v` (`0.10
 - The rules check passes with a `<critical_constraints>` block or a `## Rules` heading. Message: "Missing rules section".
 - README SKILL.md format example uses plain rules. Two new tests in `tests/test_token_analyzer.py`.
 - Tests 65 passed. `ask skill lint` 41/41.
+
+## [2026-12-19] update | Prompt audit: stale facts and generic steps removed
+- CLAUDE.md: corrected adapter loading (the scan is in `agent_registry.py`), the safe copy protocol (no backup is made) and token limits (one default plus overrides by name). Added the `ask-` name prefix. Wiki rules are now plain, with a narrower update trigger.
+- ask-add-agent (SKILL.md and README): removed the registration steps for `filesystem.py` and `copy.py`, which no longer exist. It now starts from `ask add-agent`, and the template uses `render_frontmatter()`.
+- ask-skill-creator: default lint limits (500/700), the full agent list, and `ask skill compile` for the manifest.
+- Generic or repeated text removed from bug-finder, effective-llm-coder and parallel-auditor. explaining-code: the answer structure is now optional by part.
+- Known gap: `ask add-agent` strips the leading dot from the paths it is given (`lstrip("./")` in `ask/commands/add_agent.py`), so `.windsurf/rules` becomes `windsurf/rules`. The skill says to check `target_dir`.
+
+## [2026-12-22] update | Dropped the validation gate from `ask-code-reviewer`
+
+The tone check was a generic self-check. Its one real rule, that every critical issue needs a fix, moved into the report step.
+
+## [2026-12-22] update | Prompt audit: conflicting and unmeasurable skill rules
+- ask-adr-logger now runs only when the user asks for an ADR; ask-project-memory records decisions by default. Both used to trigger on "record decision" and save to different places.
+- ask-laravel-mechanic: `migrate` needs the user's review and go-ahead, as in ask-db-migration-assistant.
+- ask-system-architect-prime and ask-conceptual-integrity-sentinel: figures must come from a tool or report, not an estimate.
+- ask-skill-creator: only `SKILL.md`, `skill.yaml`, `scripts/` and `tests/` are always created, because `ask validate` requires them. `config/` and `assets/` are optional.

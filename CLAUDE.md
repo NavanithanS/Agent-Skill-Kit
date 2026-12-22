@@ -52,7 +52,7 @@ ask mcp serve
 **Key data flow for `ask copy`:**
 `Command → SkillRegistry.get_skill() → AgentRegistry → FileSystem.get_adapter() → Adapter.copy_skill()`
 
-**Adapter loading** is dynamic via `importlib` in `filesystem.py` — it scans `agents/` for `adapter.py` files at runtime.
+**Adapter loading** is dynamic: `get_available_agents()` in `agent_registry.py` scans `agents/` for `adapter.py` files, and `get_adapter()` in `filesystem.py` imports the chosen one via `importlib`.
 
 **Skill library structure** (Gold Standard format):
 ```
@@ -78,8 +78,8 @@ triggers: ["phrase 1", "phrase 2"]
 
 - `ask/utils/skill_registry.py` — Skill discovery, YAML parsing, dependency resolution (with cycle detection)
 - `ask/utils/filesystem.py` — Dynamic adapter loading, safe file I/O
-- `agents/base.py` — `BaseAdapter` abstract class with safe copy protocol (conflict detection, backup)
-- `ask/utils/token_analyzer.py` — Token counting via tiktoken; enforces per-skill-type limits
+- `agents/base.py` — `BaseAdapter` abstract class with safe copy protocol (conflict detection; overwrites only with `force=True`, and makes no backup)
+- `ask/utils/token_analyzer.py` — Token counting via tiktoken; enforces a default limit, with higher limits for a few skills listed by name
 - `ask/utils/eval/trigger_scorer.py` — Offline TF-IDF trigger/collision audit behind `ask test` (see `wiki/concepts/eval-harness.md`)
 - `ask/utils/provider.py` + `ask/mcp_server.py` — Read-only skill provider and MCP server behind `ask mcp serve` (see `wiki/concepts/mcp-server.md`)
 - `ask/utils/validators.py` — Validates skill names (kebab-case, 2–50 chars), categories, versions
@@ -87,10 +87,10 @@ triggers: ["phrase 1", "phrase 2"]
 
 ## Skill Name Convention
 
-Skill names must be kebab-case, 2–50 characters. Category dirs are `coding/`, `planning/`, `tooling/` (the only values `validate_category()` accepts).
+Skill names must be kebab-case, 2–50 characters, and start with `ask-` (`ask validate` rejects other names). Category dirs are `coding/`, `planning/`, `tooling/` (the only values `validate_category()` accepts).
 
 ## Knowledge Base (Wiki)
 
 This repository maintains a persistent LLM-driven knowledge base in the `wiki/` directory.
-- **Fetch & Reference:** Before making architectural decisions, researching project patterns, or answering complex codebase questions, ALWAYS read `wiki/index.md` first to discover relevant context.
-- **Proactive Updates:** Whenever you learn new context, resolve a complex bug, establish a new convention, or ingest new requirements, you MUST proactively update the relevant `wiki/` pages (or create new ones) and append an entry to `wiki/log.md`.
+- **Fetch & Reference:** Read `wiki/index.md` before making architectural decisions, researching project patterns, or answering complex codebase questions; it links the pages that record past decisions.
+- **Proactive Updates:** When you make an architectural decision, resolve a complex bug, establish a convention, or change something a wiki page describes, update the relevant `wiki/` pages (or add one) and append an entry to `wiki/log.md`.

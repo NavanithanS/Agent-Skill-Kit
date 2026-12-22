@@ -35,7 +35,7 @@ Missing component? Don't write from scratch:
 
 <style_merging>
 ❌ Bad: `className={\`bg-red-500 ${className}\`}`
-✅ Good: `className={cn("bg-red-500", className)}`
+✅ Good: `className={cn("bg-destructive", className)}`
 </style_merging>
 
 <example>

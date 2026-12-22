@@ -1,7 +1,7 @@
 ---
 name: ask-adr-logger
-description: Record Architectural Decision Records for significant technical decisions.
-triggers: ["log adr", "record decision", "create decision record", "choosing technology"]
+description: Writes an Architectural Decision Record (ADR) when the user asks for one. For recording decisions in general, use ask-project-memory.
+triggers: ["log adr", "create adr", "write an architecture decision record"]
 ---
 
 <critical_constraints>
@@ -11,6 +11,7 @@ triggers: ["log adr", "record decision", "create decision record", "choosing tec
 </critical_constraints>
 
 <when_to_use>
+Only when the user asks for an ADR. Decisions that suit one:
 - Tech stack change (e.g., "Switch to Tailwind")
 - Design pattern adoption
 - Major dependency added/removed

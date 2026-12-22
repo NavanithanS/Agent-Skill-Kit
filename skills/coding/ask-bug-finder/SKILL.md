@@ -12,29 +12,6 @@ triggers: ["help find this bug", "debug this error", "why is this failing", "sys
 - Add a test that fails without the fix.
 </critical_constraints>
 
-<process>
-1. **Reproduce**:
-   - Ensure consistent steps.
-   - Compare expected vs actual.
-   - Check all environments.
-2. **Gather**:
-   - Collect error messages and logs.
-   - Review recent changes.
-   - Check environment details.
-3. **Hypothesize**:
-   - Identify suspect components.
-   - Seek simplest explanation.
-4. **Test**:
-   - Add strategic logging.
-   - detailed assertions.
-   - Comment out sections.
-5. **Fix**:
-   - Make minimal changes.
-   - Verify fix.
-   - Check regressions.
-   - Add test case.
-</process>
-
 <when_stuck>
 - Check the obvious first: is the server or service running, and are you on the right branch and environment?
 - Build a minimal reproduction.

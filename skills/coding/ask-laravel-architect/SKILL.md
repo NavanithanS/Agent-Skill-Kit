@@ -16,7 +16,7 @@ triggers: ["scaffold laravel controller", "create model migration", "structure l
 
 <detection>
 Check `composer.json`:
-- No mongo packages → SQL (Illuminate\Eloquent\Model)
+- No mongo packages → SQL (Illuminate\Database\Eloquent\Model)
 - `mongodb/laravel-mongodb` → Official Mongo (MongoDB\Laravel\Eloquent\Model)
 - `jenssegers/mongodb` → Legacy Mongo (Jenssegers\Mongodb\Eloquent\Model)
 </detection>
@@ -30,7 +30,6 @@ use MongoDB\Laravel\Eloquent\SoftDeletes;  // driver-specific
 class Example extends Model {
     use SoftDeletes;
     protected $connection = 'mongodb';  // for Mongo only
-    protected $dates = ['deleted_at'];  // legacy jenssegers driver only; Laravel 10+ removed $dates (use $casts)
 }
 ```
 </model_blueprint>

@@ -17,10 +17,3 @@ triggers: ["effective code", "llm coding", "implement cleanly", "coder guideline
 3. **Naive → Optimized**: Simple correct version first, then optimize
 4. When an approach fails, run it and read the error before you try an alternative.
 </workflow>
-
-<quality>
-- Simplicity First: clean, readable, minimal
-- Clean Up: remove dead code, unused variables
-- Surface Issues: state assumptions, tradeoffs, risks
-- Push Back: politely object to suboptimal approaches
-</quality>

@@ -18,9 +18,9 @@ inputs:
 ## <critical_constraints>
 1. **Configuration**: Put URLs, credentials and IDs in `config/*.json` or `config/*.yaml`, not in SKILL.md, so they can change without editing the protocol.
 2. **Anti-flake**: Wait on a condition (element or state), not `sleep()`, because fixed sleeps flake.
-3. **Linting**: Keep SKILL.md within the 1000-token lint limit by leaving out what the model already knows, not by dropping the reasons behind rules. Run `ask skill lint`.
+3. **Linting**: Keep SKILL.md within the lint limit (500 tokens recommended, 700 maximum) by leaving out what the model already knows, not by dropping the reasons behind rules. Run `ask skill lint`.
 4. **Persona**: Define a persona in `config/identity.json` only when the skill needs a specific role.
-5. **The Structure Rule**: Generate the full tree:
+5. **The Structure Rule**: Create `SKILL.md`, `skill.yaml`, `scripts/` and `tests/` (`ask validate` requires all four). Add `config/` and `assets/` only when the skill has content for them:
    - `SKILL.md`: The Brain.
    - `scripts/`: The Hands (Logic).
    - `config/`: The Memory (Data).
@@ -38,7 +38,7 @@ inputs:
   ├── SKILL.md                 # Protocol
   ├── skill.yaml               # Metadata
   ├── config/                  # Data Separation
-  │   ├── identity.json        # Persona
+  │   ├── identity.json        # Persona (optional)
   │   └── settings.yaml        # Toggles/Selectors
   ├── scripts/                 # Logic Encapsulation
   │   └── helper.js            # Complex math/parsing
@@ -61,15 +61,15 @@ inputs:
 - **`skill.yaml`**:
   - Name, Version, Description.
   - Tags: `[domain, capability, tool]`.
-  - Agents: `[antigravity, codex]`.
-- **`config/identity.json`**:
-  - Define the "Expert Persona" (e.g., "Senior DBA", "Security Auditor").
+  - Agents: `[codex, gemini, claude, antigravity, cursor]`; drop any the skill does not support.
+- **`config/identity.json`** (only when the skill needs a specific role):
+  - Define the persona (e.g., "Senior DBA", "Security Auditor").
 - **`scripts/*.js`**:
   - Offload complex logic (Regex, Math, API transforms) here. Keep `SKILL.md` for high-level flow.
 
 ### 4. Verify
 - **Lint**: `ask skill lint ask-<topic>`. Fix lengths.
-- **Register**: `skills/manifest.json`.
+- **Register**: `ask skill compile` regenerates `skills/manifest.json`; do not hand-edit it.
 </process>
 
 ## <templates>
@@ -93,7 +93,7 @@ inputs:
 
 ## <process>
 ### 1. Detect
-- Scan env. Load Identity.
+- Scan env. Load `config/identity.json` if the skill has one.
 
 ### 2. Execute
 - Action -> Verify.

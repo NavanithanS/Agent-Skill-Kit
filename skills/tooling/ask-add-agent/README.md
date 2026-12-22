@@ -19,10 +19,9 @@ ask add-agent cursor
 ask add-agent windsurf --local-path .windsurf/rules --global-path ~/.windsurf/rules
 ```
 
-This will:
-1. Create the adapter file at `agents/<name>/adapter.py`
-2. Register it in `filesystem.py`
-3. Add it to `copy.py`
+This creates the adapter file at `agents/<name>/adapter.py`. No registration step is needed: ASK finds agents by scanning `agents/` for `adapter.py` files.
+
+Check `target_dir` in the generated adapter against the agent's real paths, including the leading dot.
 
 ## Manual Process
 
@@ -89,59 +88,21 @@ description: {description}
         return content
 ```
 
-## Step 3: Register in filesystem.py
+## Step 3: List the Agent in Skills
 
-Add the adapter loader function in `ask/utils/filesystem.py`:
+`get_adapter()` in `ask/utils/filesystem.py` imports `agents/<agent>/adapter.py` and expects a class named `<Agent>Adapter`, so there is nothing to register.
 
-```python
-def _get_<agent>_adapter(use_global: bool):
-    from agents.<agent>.adapter import <Agent>Adapter
-    return <Agent>Adapter(use_global=use_global)
-```
+Add the agent to the `agents:` list in the `skill.yaml` of each skill that supports it. `ask copy <agent> --all` copies only the skills that list the agent.
 
-And add to the `adapters` dictionary in `get_adapter()`:
-
-```python
-adapters = {
-    "codex": _get_codex_adapter,
-    "gemini": _get_gemini_adapter,
-    "claude": _get_claude_adapter,
-    "antigravity": _get_antigravity_adapter,
-    "<agent>": _get_<agent>_adapter,  # Add this line
-}
-```
-
-## Step 4: Register in copy.py
-
-Update `ask/commands/copy.py`:
-
-### Add to SUPPORTED_AGENTS
-
-```python
-SUPPORTED_AGENTS = ["codex", "gemini", "claude", "antigravity", "<agent>"]
-```
-
-### Add to AGENT_SCOPES
-
-```python
-AGENT_SCOPES = {
-    "codex": {"local": False, "global": True},
-    "gemini": {"local": True, "global": True},
-    "claude": {"local": True, "global": True},
-    "antigravity": {"local": True, "global": True},
-    "<agent>": {"local": True, "global": True},  # Add this line
-}
-```
-
-## Step 5: Update Documentation
+## Step 4: Update Documentation
 
 Update `README.md` to include the new agent in the Supported Agents table.
 
-## Step 6: Test
+## Step 5: Test
 
 ```bash
 # Verify the agent appears in copy command
-ask copy <agent> --skill bug-finder
+ask copy <agent> --skill ask-bug-finder
 
 # The preview should show correct paths
 # Choose local or global and verify the file is created
@@ -168,9 +129,9 @@ class CursorAdapter(BaseAdapter):
         return self.target_dir / f"{skill_name}.md"
 ```
 
-### 3. Register & Test
+### 3. List & Test
 
-Follow steps 3-6 above.
+Follow steps 3-5 above.
 
 ## Notes
 

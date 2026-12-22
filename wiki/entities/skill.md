@@ -2,7 +2,7 @@
 title: Skill
 type: entity
 tags: [skill, library, yaml, SKILL.md, frontmatter]
-updated: 2026-10-04
+updated: 2026-12-19
 sources: 4
 ---
 
@@ -76,6 +76,8 @@ These three are the only categories `validate_category()` (`ask/utils/validators
 
 ## Token Limits
 
-`ask/utils/token_analyzer.py` enforces per-skill-type token limits via `tiktoken`. `ask skill lint` surfaces violations.
+`ask/utils/token_analyzer.py` enforces token limits via `tiktoken`: 500 recommended and 700 maximum by default, with higher limits for `ask-skill-creator` (1000/1200) and `ask-smart-booking-test` (2000/2200). `ask skill lint` surfaces violations.
+
+> **Superseded:** this page used to say the limits are set per skill type. They are one default plus overrides by skill name.
 
 See [skills-catalog.md](../skills-catalog.md) for all available skills.

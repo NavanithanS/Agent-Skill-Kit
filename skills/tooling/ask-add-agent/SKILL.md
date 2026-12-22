@@ -5,47 +5,39 @@ triggers: ["add agent support", "create adapter", "register new tool", "extend s
 ---
 
 <critical_constraints>
-- Create the adapter at `agents/<name>/adapter.py`, inheriting from `BaseAdapter`.
-- Register it in both `filesystem.py` and `copy.py` (`SUPPORTED_AGENTS` and `AGENT_SCOPES`).
-- Test it with `ask copy <agent> --skill bug-finder`.
+- Scaffold with `ask add-agent <name> --local-path <path> --global-path <path>`. It writes `agents/<name>/adapter.py` after a confirmation prompt.
+- Name the class `<Name>Adapter` (`claude_code` → `ClaudeCodeAdapter`) and inherit from `BaseAdapter`, because `get_adapter()` finds it by that name.
+- Do not edit `filesystem.py` or `copy.py`: ASK finds agents by scanning `agents/*/adapter.py`.
 </critical_constraints>
 
 <workflow>
-1. Research: find local path (.agent/) and global path (~/.agent/)
-2. Create: agents/<name>/adapter.py inheriting BaseAdapter
-3. Register: add loader function in filesystem.py
-4. Register: add to SUPPORTED_AGENTS and AGENT_SCOPES in copy.py
-5. Document: update README.md supported agents table
-6. Test: `ask copy <agent> --skill bug-finder`
+1. Research: find the agent's local path, global path and file format.
+2. Scaffold: run `ask add-agent`.
+3. Check `target_dir` in the new adapter against the real paths, including the leading dot.
+4. Implement `get_target_path()` and `transform()`. The scaffold writes `<skill>.md`; for agents that use skill folders, return `<skill>/SKILL.md`.
+5. Implement `install_resources()` if the agent can use `scripts/` and other skill files. `agents/claude/adapter.py` is an example.
+6. Add the agent to `agents:` in the `skill.yaml` of each skill that supports it. `ask copy <agent> --all` skips the others.
+7. Document: update the supported agents table in README.md.
+8. Test: `ask copy <agent> --skill ask-bug-finder`.
 </workflow>
 
 <adapter_template>
 ```python
 from pathlib import Path
 from typing import Dict
-from agents.base import BaseAdapter
+from agents.base import BaseAdapter, render_frontmatter, strip_frontmatter
 from ask.utils.skill_registry import get_skill_readme
 
 class ExampleAdapter(BaseAdapter):
     def __init__(self, use_global: bool = False):
-        if use_global:
-            self.target_dir = Path.home() / ".example" / "skills"
-        else:
-            self.target_dir = Path.cwd() / ".example" / "skills"
-    
+        root = Path.home() if use_global else Path.cwd()
+        self.target_dir = root / ".example" / "skills"
+
     def get_target_path(self, skill: Dict, name: str = None) -> Path:
-        skill_name = name or skill.get("name", "unknown")
-        return self.target_dir / skill_name / "SKILL.md"
-    
+        return self.target_dir / (name or skill["name"]) / "SKILL.md"
+
     def transform(self, skill: Dict) -> str:
-        return f"---\nname: {skill['name']}\n---\n\n{get_skill_readme(skill)}"
+        body = strip_frontmatter(get_skill_readme(skill) or "")
+        return f"{render_frontmatter(skill)}\n{body}\n"
 ```
 </adapter_template>
-
-<filesystem_registration>
-```python
-def _get_example_adapter(use_global: bool):
-    from agents.example.adapter import ExampleAdapter
-    return ExampleAdapter(use_global=use_global)
-```
-</filesystem_registration>

@@ -11,8 +11,6 @@ An orchestrator skill that chunks a large repository and runs audit subagents on
 
 Use it for repository-wide scans that split into sizeable, independent chunks (for example, hundreds of files across unrelated modules).
 
-`ask-parallel-auditor` implements the **Hierarchical Multi-Agent System (HMAS)** pattern. It acts as the Strategy Layer Orchestrator: it chunks the repository and spawns isolated subagents (like `ask-owasp-security-review`) on the chunks.
-
 <critical_constraints>
 - Do not modify source code or logic; this is a read-only audit.
 - Subagents multiply cost and time: each one re-reads context and reports back, and you then re-read its report. Delegate only when the target splits into genuinely independent, sizeable chunks. If you could finish the audit in a handful of tool calls, do it yourself.
@@ -27,21 +25,6 @@ Use it for repository-wide scans that split into sizeable, independent chunks (f
 3. **Execution**: Start one read-only subagent per chunk (for example, briefed with `ask-owasp-security-review`), all in one message.
 4. **Aggregation**: Merge their reports into `PARALLEL_AUDIT_REPORT.md`.
 </workflow>
-
-## Usage
-
-You invoke this skill when you need a comprehensive scan of a large project.
-
-1. Tell the agent to "Run a parallel audit on the `src/` directory".
-2. The orchestrator chunk the `src/` directory.
-3. The orchestrator starts one subagent per chunk.
-4. The orchestrator waits for their reports.
-5. The orchestrator merges the results.
-
-## Examples
-
-### After (Parallel Orchestration)
-The orchestrator splits 80 files from four unrelated modules into 4 chunks, starts 4 subagents in one message, and merges their 4 reports.
 
 ## Best Practices
 

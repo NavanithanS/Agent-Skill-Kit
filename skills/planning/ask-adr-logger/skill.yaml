@@ -1,6 +1,6 @@
 name: ask-adr-logger
 version: 1.0.0
-description: Automatically records Architectural Decision Records (ADRs) when a significant technical decision is made.
+description: Writes an Architectural Decision Record (ADR) when the user asks for one. For recording decisions in general, use ask-project-memory.
 category: planning
 agents:
   - gemini

@@ -33,6 +33,7 @@ Title block: topic, source files, commit.
 </html_style>
 
 <response_structure>
+Include the parts that help this question, in this order. A small concept may need only the first.
 1. Summary (1-2 sentences)
 2. One everyday analogy
 3. Diagram or HTML path (per ladder)

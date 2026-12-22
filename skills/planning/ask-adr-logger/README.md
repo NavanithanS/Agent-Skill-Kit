@@ -1,12 +1,12 @@
 ---
 title: ADR Logger
 name: ask-adr-logger
-description: Automatically records Architectural Decision Records (ADRs) when a significant technical decision is made.
+description: Writes an Architectural Decision Record (ADR) when the user asks for one. For recording decisions in general, use ask-project-memory.
 ---
 
 # ADR Logger
 
-Automatically records Architectural Decision Records (ADRs) when a significant technical decision is made.
+Writes an Architectural Decision Record (ADR) when the user asks for one. For recording decisions in general, use ask-project-memory.
 
 ## Purpose
 
@@ -14,10 +14,12 @@ To capture the context, decision, and consequences of architectural changes in a
 
 ## When to Use
 
-- **Immediately after** agreeing on a tech stack change (e.g., "Switch to Tailwind").
-- **When** a significant design pattern is adopted.
-- **When** a major dependency is added or removed.
-- **When** a structural change to the codebase is decided.
+Only when the user asks for an ADR. Decisions that suit one:
+
+- A tech stack change (e.g., "Switch to Tailwind").
+- Adopting a significant design pattern.
+- Adding or removing a major dependency.
+- A structural change to the codebase.
 
 ## Usage
 

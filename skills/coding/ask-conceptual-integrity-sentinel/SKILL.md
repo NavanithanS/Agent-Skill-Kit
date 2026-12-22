@@ -31,7 +31,7 @@ triggers: ["find dead code", "abstraction bloat", "audit for complexity", "why i
 
 <output_format>
 ## SENTINEL_REPORT.md
-- **Slop Index**: % of dead/redundant code
+- **Dead and redundant code**: the files and symbols found, with line counts; give a percentage only if a tool measured it
 - **Critical Assumptions**: what I assumed (risks if wrong)
 - **Burn List**: top 3 "too clever" files
 - **Architecture Gaps**: missing tests, circular deps, no error boundaries

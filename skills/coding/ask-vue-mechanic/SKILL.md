@@ -6,7 +6,7 @@ triggers: ["fix vue reactivity", "debug inertia reload", "form not submitting", 
 
 <critical_constraints>
 - Use `<Link>`, not `<a href>`, for internal navigation; a plain anchor triggers a full page reload.
-- Don't destructure props, because that loses reactivity. Use `props.name` or `toRefs(props)`.
+- Don't destructure a `props` variable, because that loses reactivity. Use `props.name` or `toRefs(props)`. In Vue 3.5+, destructuring `defineProps()` directly stays reactive.
 - Read and write refs through `.value` (`count.value++`).
 - For a missing prop, trace it back to the Laravel controller's `Inertia::render()` call.
 - Run `php artisan optimize:clear` after route changes, so Ziggy sees the new routes.

@@ -14,7 +14,7 @@ triggers: ["fix n+1 query", "debug laravel queue", "check log files", "restore s
 </critical_constraints>
 
 <safety_commands>
-✅ Allowed: `migrate` (forward only)
+⚠️ Ask first: `migrate` (forward only), after the user has reviewed the migration and said to run it
 ✅ Safe test: `migrate --pretend` (shows SQL without running)
 ✅ Cache clear: `optimize:clear`
 ✅ Queue restart: `queue:restart` (after deploy!)

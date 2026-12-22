@@ -32,11 +32,8 @@ description: >
    - **Style**: Naming, idioms.
 3. **Draft Report**:
    - Group by severity.
-   - Include Location, Problem, Suggested Fix.
-4. **<validation_gate>**:
-   - Check tone. Ensure critical issues have fixes.
-   </validation_gate>
-5. **Final Output**: Present Markdown report.
+   - Include Location, Problem, Suggested Fix; every critical issue needs a fix.
+4. **Final Output**: Present Markdown report.
 </process>
 
 ## <templates>
