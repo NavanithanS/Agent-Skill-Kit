@@ -323,3 +323,6 @@ The tone check was a generic self-check. Its one real rule, that every critical 
 - ask-laravel-mechanic: `migrate` needs the user's review and go-ahead, as in ask-db-migration-assistant.
 - ask-system-architect-prime and ask-conceptual-integrity-sentinel: figures must come from a tool or report, not an estimate.
 - ask-skill-creator: only `SKILL.md`, `skill.yaml`, `scripts/` and `tests/` are always created, because `ask validate` requires them. `config/` and `assets/` are optional.
+
+## [2026-12-23] update | Homebrew release job no longer uses the `pypi` environment
+`homebrew-update` in `release.yml` shared `environment: pypi` with `pypi-publish`. When it failed at 0.10.2 (tap push 403), GitHub marked the `pypi` deployment as failed although PyPI had 0.10.2. The job now has no environment; `TAP_GITHUB_TOKEN` is a repository secret (set with `gh secret set` without `--env`), so it is still available. `pypi-publish` is unchanged. See `concepts/release-protocol.md`.

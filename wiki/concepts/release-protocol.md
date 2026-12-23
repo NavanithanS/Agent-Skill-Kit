@@ -71,7 +71,7 @@ Releases are automated: `.github/workflows/release.yml` fires on `release: publi
 
 **Always check both jobs.** The two are independent: `pypi-publish` can succeed while `homebrew-update` fails, leaving PyPI current and Homebrew stale. That happened silently for several releases — at v0.10.0 the tap was still serving **0.8.1** because `secrets.TAP_GITHUB_TOKEN` (a PAT, set 2026-02-07) had expired, failing checkout with `Bad credentials`. Since the README recommends Homebrew as the primary install, a silent failure here ships an old version to new users.
 
-`TAP_GITHUB_TOKEN` needs `Contents: Read and write` on the tap repo. PATs expire — when the job fails with `Bad credentials`, regenerate it rather than debugging the workflow.
+`TAP_GITHUB_TOKEN` is a **repository** secret and needs `Contents: Read and write` on the tap repo. `homebrew-update` runs with no environment, so a red mark on the `pypi` deployment means the PyPI upload itself failed. (Until Dec 23, 2026 the Homebrew job shared the `pypi` environment, and its failures showed up as a failed PyPI deployment.) PATs expire — when the job fails with `Bad credentials`, regenerate it rather than debugging the workflow.
 
 > **v0.10.1:** the token checked out the tap but the push failed with `403 Permission … denied`. That means the token lacks *write* permission. It is not expired. Fix the token's permissions. Until then, update the tap by hand from a machine with push access: `python3 scripts/update_homebrew.py --tap <local tap clone> --push`. The script takes the sha256 from PyPI.
 
