@@ -44,8 +44,10 @@ jobs:
     name: Update Homebrew Formula
     needs: pypi-publish
     runs-on: ubuntu-latest
-    environment:
-      name: pypi
+    # No environment on purpose. This job used to share the "pypi"
+    # environment, so a Homebrew failure (e.g. a bad TAP_GITHUB_TOKEN) marked
+    # the PyPI deployment as failed even when the upload had worked.
+    # TAP_GITHUB_TOKEN is a repository secret, so the job still gets it.
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
